@@ -221,6 +221,34 @@ To generate the `api_password` for API access using this store, you take the `to
 
 ## Using the API: Basics
 
+In this section, URL sections `{wrapped_in_braces}` indicate parameter substitutions, and URL sections `[in_square_braces]` are optional.
+
 Authentication against the API uses HTTP basic authentication. With a `pid`, `api_token` and `api_password`, the base URL for all API calls is
 
-**https://`api_token`:`api_password`@api.lexity.com/v1/store/`pid`/..._**
+    https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}
+
+The API is implemented as JSON over HTTP/S, following the REST principles as much as possible. This means that:
+* every object (product, script tag, order, etc.) has an ID
+* every object (product, script tag, order, etc.) has a unique URL
+* communication is stateless
+
+It is rather simple to construct the URL of the API call based on the Object you want to interact with and the type of request you're making. The specific request is
+
+    {HTTP_METHOD} {base_url}/{pluralized object name}[/{request specifier}].{format}[?{conditions}]
+
+The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the semantics of the REST operation you are using. Because we only support the JSON format at this point, `format` will be `json`. A few examples of constructed API calls are:
+
+* Get information about products in a particular collection:  
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products?collection_id={collection_id}`
+
+* Modify information about an existing product:  
+    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products?id={product_id}`
+
+* Count the total number of products for a store:  
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products/count.json`
+
+* Add a script tag to this store:  
+    `POST https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/script_tags.json`
+
+* Remove a script tag from this store:  
+    `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/script_tags.json?id={script_tag_id}`
