@@ -83,3 +83,144 @@ As an app-developer, you need to decide which capabilities your app needs in ord
   </tr>
 </tbody>
 </table>
+
+***
+
+# Getting Access
+
+The Lexity API is currently in private beta. If you are interested in joining the Lexity API Beta, please fill out [this form](http://j.mp/MNWkIE). We will get back to you as soon as possible.
+
+We will also need the following information from you in order to list your application on the Lexity App Gallery:
+
+* Your application's name
+* Company name
+* Company contact
+* Customer support email address
+* Customer support phone number
+* A short description of what your application does (under 140 characters)
+* A long description of what your application does
+* A 60x60 png icon for your application
+* The application’s `welcome_url`: URL of a "welcome" page to which a merchant gets redirected after they install the application on Lexity
+* The application’s `home_url`: URL a "home" page from which the merchant can use your application after they have installed it
+* The capabilities requested by your application
+
+***
+
+# Getting Started with Lexity
+
+Lexity will provide you with an api key and an api secret which you will use to communicate with the Lexity API. **The api secret is known only to you and to Lexity. Don’t share this secret; if someone gets a hold of your API secret, they can access and modify information about stores who have trusted you with their data.**
+
+For illustration in this section, we will explain how the sample application **_Sample App_** uses the Lexity API with **_api key_** `sample_app_key`, **_api secret_** `sample_app_secret` and **_welcome url_** `http://sampleapp.com/welcome`.
+
+In general, the api key and api secret are each random strings with 32 hex characters (looking something like `13d8740db918b4744f9d5514d55391be`).
+
+## New Customer App Installations
+
+A Lexity customer comes to the [Lexity App Gallery](http://lexity.com/apps) and sees the **_Sample App_** listed. She decides to install the app for her store, `http://example-store.com`. By clicking on the button that says _Add_, she begins the process of installing your Sample App on her store's Lexity account.
+
+<!-- Insert screenshot here -->
+
+At the end of the Lexity app installation process, we take the **_welcome url_** for your application and redirect the merchant to your website with a collection of parameters appended. For our example app installation, the merchant will be redirected to
+
+    http://sampleapp.com/welcome?token=735c433875c919a4a7bc2b40e695b809&app_token=sample_app_key&store_url=http%3A%2F%2Fexample-store.com&pid=a123b456&timestamp=1346884490&signature=3f1e8aba4426ff6f5d5bf579a4204e60
+
+The parameters are used to (a) give your application information about which store installed your app and to (b) give your application the appropriate credentials in order to access the Lexity API for this store. Note that the parameters are URL-encoded. The following table describes the parameters (after being url-decoded)
+
+<table><thead><tr><th>parameter</th><th>example value</th><th>notes</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>token</code></td>
+  <td><code>735c433875c919a4a7bc2b40e695b809</code></td>
+  <td>The connection token for Lexity API access this store</td>
+</tr>
+<tr>
+  <td><code>app_token</code></td>
+  <td><code>sample_app_key</code></td>
+  <td>Your api key</td>
+</tr>
+<tr>
+  <td><code>store_url</code></td>
+  <td><code>http://example-store.com</code></td>
+  <td>The URL of the store who just installed Sample App</td>
+</tr>
+<tr>
+  <td><code>pid</code></td>
+  <td><code>a123b456</code></td>
+  <td>The unique store id of the store who just installed Sample App</td>
+</tr>
+<tr>
+  <td><code>timestamp</code></td>
+  <td><code>1346884490</code></td>
+  <td>A unix timestamp with the time of the redirect</td>
+</tr>
+<tr>
+  <td><code>signature</code></td>
+  <td><code>3f1e8aba4426ff6f5d5bf579a4204e60</code></td>
+  <td>A signature used to verify that the request to your application is coming from Lexity</td>
+</tr>
+</tbody></table>
+
+## Verifying Lexity Redirects with Signatures
+
+When Lexity redirects a merchant to your application, it will include query parameters to help you identify the store and the application and also to validate the request.
+
+With your **_api key_**, **_api secret_** and the provided **_signature_**, you should use the following procedure to validate the authenticity of the incoming request:
+
+1. Collect all URL query parameters (not including the signature) and URL-decode them.
+2. For each parameter and value, construct the string "_parameter_=_value_".
+3. Construct a new string called `sorted_params` by sorting these "_parameter_=_value_" strings and concatenating them together (with no delimiter).
+4. Your calculated signature is the hex digest of the md5 hash of the string with your `sorted_params` appended to the end of your `app_secret`.
+5. Ensure that the provided signature in the query string equals the calculated signature; if so, this request is legitimately coming from Lexity.
+
+In Ruby, use the following code to calculate the signature
+
+    require "digest/md5"
+    require "cgi"
+    
+    def signature(app_secret, parameters)
+      sorted_params = parameters.collect{|k,v| "#{k}=#{v}"}.sort.join
+      Digest::MD5.hexdigest(app_secret + sorted_params)
+    end
+    
+    def valid_signature?(query_params)
+      provided signature = query_params.delete("signature")
+      query_params.each{|k,v| query_parameters[CGI.unescape(k)] = CGI.unescape(v)}
+      calculated_signature == signature("sample_app_secret", query_params)
+    end
+    
+    # Assume that the query parameters arrive in a hash (while still url-encoded), like:
+    query_params = {
+     "token" => "735c433875c919a4a7bc2b40e695b809",
+     "app_token" => "sample_app_key",
+     "store_url" => "http%3A%2F%2Fexample-store.com",
+     "pid" => "a123b456",
+     "timestamp" => 1346884490,
+     "signature" => "3f1e8aba4426ff6f5d5bf579a4204e60"
+    }
+
+In fact, whenever Lexity redirects a logged in merchant with your app installed to any "in-app" url on your website, all of these query parameters will be attached to the URL, and you should validate the request with the same procedure. The following are examples of when Lexity sends merchants to your site:
+
+* When a merchant finishes installing your app and goes to your **_welcome url_** `http://sampleapp.com/welcome`, the merchant will go to `http://sampleapp.com/welcome?app_token=sample_app_key&token=...`
+* When a merchant clicks to go to use your app and goes to your **_home url_** `http://sampleapp.com/home`, the merchant will go to `http://sampleapp.com/home?app_token=sample_app_key&token=...`
+
+***
+
+## Using the API: Authentication
+
+You always need to provide three pieces of information when making API calls: the store's unique id (`pid`), your app's `api_token`, and a `api_password` for this store.
+
+The `api_token` is provided to you when your application is registered with us. The store's `pid` is sent to you within the query parameters and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `api_password` for your app's API usage on behalf of the store with a given `pid` should be generated from these same query parameters.
+
+To generate the `api_password` for API access using this store, you take the `token` query parameter and calculate the hex digest of the md5 hash of the string with the api secret appended to the end of the token. In Ruby, the function that calculates the `api_password` looks like the following:
+
+    require "digest/md5"
+    
+    def connection_password(token, api_secret)
+      Digest::MD5.hexdigest(token + api_secret)
+    end
+
+## Using the API: Basics
+
+Authentication against the API uses HTTP basic authentication. With a `pid`, `api_token` and `api_password`, the base URL for all API calls is
+
+**https://`api_token`:`api_password`@lexity.com/api/v1/store/`pid`/..._**
