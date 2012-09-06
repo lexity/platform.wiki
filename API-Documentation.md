@@ -252,3 +252,12 @@ The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the s
 
 * Remove a script tag from this store:  
     `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/script_tags.json?id={script_tag_id}`
+
+## Using the API: Calls and Call Limits
+
+When an API request is successful, the data is returned along with the HTTP status code and status message `200 OK`. Other status codes indicate errors in your API call:
+
+* `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `api_password` and `pid`.
+* `503 Service Unavailable` - Indicates that you are over the limit for API calls.
+
+With every successful API call, Lexity returns a header `HTTP_X_LEXITY_STORE_API_CALL_LIMIT` with the value `{n}/{m}` where `n` represents the number of calls made within the last 5 minutes, and `m` represents the call limit. Unless otherwise arranged, app developers are allowed to make 500 API calls every 5 minutes.
