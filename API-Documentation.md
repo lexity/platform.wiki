@@ -223,4 +223,4 @@ To generate the `api_password` for API access using this store, you take the `to
 
 Authentication against the API uses HTTP basic authentication. With a `pid`, `api_token` and `api_password`, the base URL for all API calls is
 
-**https://`api_token`:`api_password`@lexity.com/api/v1/store/`pid`/..._**
+**https://`api_token`:`api_password`@api.lexity.com/v1/store/`pid`/..._**
