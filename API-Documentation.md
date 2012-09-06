@@ -227,12 +227,12 @@ To generate the `api_password` for API access using this store, you take the `to
 
 In this section, URL sections `{wrapped_in_braces}` indicate parameter substitutions, and URL sections `[in_square_braces]` are optional.
 
-Authentication against the API uses HTTP basic authentication. With a `store_id`, `api_token` and `api_password`, the base URL for all API calls is
+Authentication against the API uses HTTP basic authentication. With a `store_id`, `api_token` and `api_password`, the base URL (`base_url`) for all API calls is
 
     https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}
 
-The API is implemented as JSON over HTTP/S, following the REST principles as much as possible. This means that:
-* every object (product, script tag, order, etc.) has an ID
+The API is implemented as JSON over HTTPS, following the REST principles as much as possible. This means that:
+* every object (product, script tag, order, etc.) has an id
 * every object (product, script tag, order, etc.) has a unique URL
 * communication is stateless
 
@@ -240,9 +240,17 @@ It is rather simple to construct the URL of the API call based on the Object you
 
     {HTTP_METHOD} {base_url}[/{pluralized object name}[/{request specifier}]].{format}[?{conditions}]
 
-_Every request is always bound to a Store. If you want information about that store, you do not specify a new object name (i.e. `/store` is the object that you are referencing)._
+_Every request is always bound to a Store. If you want information about that store, you do not specify an object name (i.e. if `{pluralized object name}` is missing, you are referencing the Store)._
 
-The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the semantics of the REST operation you are using. Because we only support the JSON format at this point, `format` will be `json`. A few examples of constructed API calls are:
+* The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the semantics of the REST operation you are using. Generally `GET` will give you information about object(s), `POST` will create new object(s), `PUT` will modify existing object(s), and `DELETE` will delete object(s).
+
+* The `{request specifier}` is either `count`, indicating that you want to count the number of objects satisfying some conditions, or `{object_id}`, indicating that you want to act on an object with a given id.
+
+* Because we only support the JSON format at this point, `format` will be `json`.
+
+* The `{conditions}` are only used in `GET` requests, to filter the object(s) according to some parameters. Each object defines a set of allowable conditions and is in the object-specific documentation under the section "Query Parameters Available for this Object".
+
+A few examples of constructed API calls are:
 
 * Get information about a store:  
     `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}.json`
@@ -251,22 +259,23 @@ The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the s
     `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products.json?collection_id={collection_id}`
 
 * Modify information about an existing product:  
-    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products.json?id={product_id}`
+    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products/{product_id}.json`
 
-* Count the total number of products for a store:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products/count.json`
+* Count the total number of products for a store created since 1-Jan-2012:  
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products/count.json?created_at_min=2012-01-01`
 
 * Add a script tag to this store:  
     `POST https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags.json`
 
 * Remove a script tag from this store:  
-    `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags.json?id={script_tag_id}`
+    `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags/{script_tag_id}.json`
 
 ## Using the API: Calls and Call Limits
 
-When an API request is successful, the data is returned along with the HTTP status code and status message `200 OK`. Other status codes indicate errors in your API call:
+When an API request is successful, the data is returned along with the HTTP status code and status message `200 OK` or `201 Created`. Other status codes indicate errors in your API call:
 
 * `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `api_password` and `store_id`.
+
 * `503 Service Unavailable` - Indicates that you are over the limit for API calls.
 
 With every successful API call, Lexity returns a header `HTTP_X_LEXITY_STORE_API_CALL_LIMIT` with the value `{n}/{m}` where `n` represents the number of calls made within the last 5 minutes, and `m` represents the call limit. Unless otherwise arranged, app developers are allowed to make 500 API calls every 5 minutes.
