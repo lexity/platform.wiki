@@ -239,10 +239,10 @@ It is rather simple to construct the URL of the API call based on the Object you
 The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the semantics of the REST operation you are using. Because we only support the JSON format at this point, `format` will be `json`. A few examples of constructed API calls are:
 
 * Get information about products in a particular collection:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products?collection_id={collection_id}`
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products.json?collection_id={collection_id}`
 
 * Modify information about an existing product:  
-    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products?id={product_id}`
+    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products.json?id={product_id}`
 
 * Count the total number of products for a store:  
     `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products/count.json`
