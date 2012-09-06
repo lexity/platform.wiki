@@ -225,7 +225,7 @@ To generate the `api_password` for API access using this store, you take the `to
 
 ## Using the API: Basics
 
-In this section, URL sections `{wrapped_in_braces}` indicate parameter substitutions, and URL sections `[in_square_braces]` are optional.
+In this and all following sections, strings `{wrapped_in_braces}` indicate parameter substitutions, and code strings `[in_square_braces]` are optional.
 
 Authentication against the API uses HTTP basic authentication. With a `store_id`, `api_token` and `api_password`, the base URL (`base_url`) for all API calls is
 
