@@ -2,10 +2,54 @@
 
 [Go back](http://github.com/lexity/platform/wiki/API-Documentation) to read introductory information and usage guidelines about the API.
 
-Object name: **_store_**
+### Object name
 
-Available query parameters:
-<table><tr><td><code>fields</code></td><td>Comma-separated string with the sub-selected fields you want in the response body. Default <code>null</code> indicates you want all fields returned</td></tr></table>
+    store
+
+### Object Attributes
+
+<table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>pid</code></td>
+  <td>Unique identifier of this store (its "public id" or "id")</td>
+  <td>String; allowable characters <code>a-z</code>, <code>A-Z</code>, <code>0-9</code> and the period <code>.</code></td>
+</tr>
+<tr>
+  <td><code>store_url</code></td>
+  <td>URL for the store's homepage</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>email</code></td>
+  <td>Email address for this store.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>name</code></td>
+  <td>Store's name</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>store_owner</code></td>
+  <td>Name of store owner</td>
+  <td></td>
+</tr>
+</tbody></table>
+
+### Query Parameters Available for this Object:
+<table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>fields</code></td>
+  <td>Comma-separated string with the fields you want to returned in the response body.
+  <td>Defaults to <code>null</code>, indicating you want all fields to be returned</td>
+</tr>
+</tbody></table>
+
+***
+
+# Available API Interactions
 
 ## Get store info
 
@@ -18,12 +62,10 @@ Available query parameters:
 
 {
   "shop": {
-    "domain": "examplestore.com",
-    "email": "contact@examplestore.com",
     "pid": "a123b456",
     "store_url": "http://examplestore.com",
+    "email": "contact@examplestore.com",
     "name": "Example Store",
-    "phone": null,
     "store_owner": "John Smith",
   }
 }
