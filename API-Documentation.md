@@ -272,7 +272,7 @@ A few examples of constructed API calls are:
 
 ## Using the API: Calls and Call Limits
 
-When an API request is successful, the data is returned along with the HTTP status code and status message `200 OK` or `201 Created`. Other status codes indicate errors in your API call:
+When an API request is successful, the data is returned along with the [HTTP status code](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) and status message `200 OK` or `201 Created`. Other status codes indicate errors in your API call:
 
 * `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `api_password` and `store_id`.
 
