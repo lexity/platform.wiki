@@ -53,11 +53,16 @@
 
 ## Get store info
 
-### Request
+Request
+
 <pre>GET {base_url}.json</pre>
-### Request data
-(empty)
-### Example response
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
 <pre>HTTP/1.1 200 OK
 
 {
