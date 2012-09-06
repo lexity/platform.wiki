@@ -168,9 +168,11 @@ With your **_api key_**, **_api secret_** and the provided **_signature_**, you 
 
 1. Collect all URL query parameters (not including the signature) and URL-decode them.
 2. For each parameter and value, construct the string "_parameter_=_value_".
-3. Construct a new string called `sorted_params` by sorting these "_parameter_=_value_" strings and concatenating them together (with no delimiter).
+3. Construct a new string called `sorted_params` by sorting these "_parameter_=_value_" strings and concatenating them together (with no delimiter).†
 4. Your calculated signature is the hex digest of the md5 hash of the string with your `sorted_params` appended to the end of your `app_secret`.
 5. Ensure that the provided signature in the query string equals the calculated signature; if so, this request is legitimately coming from Lexity.
+
+† _Your sort function should match Ruby's default string comparison order, which is case-sensitive._
 
 In Ruby, use the following code to calculate the signature
 
@@ -194,7 +196,7 @@ In Ruby, use the following code to calculate the signature
      "app_token" => "sample_app_key",
      "store_url" => "http%3A%2F%2Fexample-store.com",
      "pid" => "a123b456",
-     "timestamp" => 1346884490,
+     "timestamp" => "1346884490",
      "signature" => "3f1e8aba4426ff6f5d5bf579a4204e60"
     }
 
