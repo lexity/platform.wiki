@@ -11,7 +11,7 @@
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tbody>
 <tr>
-  <td><code>pid</code></td>
+  <td><code>id</code></td>
   <td>Unique identifier of this store (its "public id" or "id")</td>
   <td>String; allowable characters <code>a-z</code>, <code>A-Z</code>, <code>0-9</code> and the period <code>.</code></td>
 </tr>
@@ -62,7 +62,7 @@
 
 {
   "shop": {
-    "pid": "a123b456",
+    "id": "a123b456",
     "store_url": "http://examplestore.com",
     "email": "contact@examplestore.com",
     "name": "Example Store",
