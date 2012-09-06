@@ -124,7 +124,7 @@ At the end of the Lexity app installation process, we take the **_welcome url_**
 
     http://sampleapp.com/welcome?token=735c433875c919a4a7bc2b40e695b809&app_token=sample_app_key&store_url=http%3A%2F%2Fexample-store.com&pid=a123b456&timestamp=1346884490&signature=3f1e8aba4426ff6f5d5bf579a4204e60
 
-The parameters are used to (a) give your application information about which store installed your app and to (b) give your application the appropriate credentials in order to access the Lexity API for this store. Note that the parameters are URL-encoded. The following table describes the parameters (after being url-decoded)
+The parameters are used to (a) give your application information about which store installed your app and to (b) give your application the appropriate credentials in order to access the Lexity API for this store. Note that the parameters are [URL-encoded](http://en.wikipedia.org/wiki/Percent-encoding). The following table describes the parameters (after being URL-decoded):
 
 <table><thead><tr><th>parameter</th><th>example value</th><th>notes</th></tr></thead>
 <tbody>
@@ -160,6 +160,8 @@ The parameters are used to (a) give your application information about which sto
 </tr>
 </tbody></table>
 
+_When URL-encoding and URL-decoding query parameters, Lexity uses Ruby's `CGI` library. Most standard URL encoding and decoding libraries are directly compatible with this._
+
 ## Verifying Lexity Redirects with Signatures
 
 When Lexity redirects a merchant to your application, it will include query parameters to help you identify the store and the application and also to validate the request.
@@ -172,7 +174,7 @@ With your **_api key_**, **_api secret_** and the provided **_signature_**, you 
 4. Your calculated signature is the hex digest of the md5 hash of the string with your `sorted_params` appended to the end of your `app_secret`.
 5. Ensure that the provided signature in the query string equals the calculated signature; if so, this request is legitimately coming from Lexity.
 
-† _Your sort function should match Ruby's default string comparison order, which is case-sensitive._
+† _Your sort function should match Ruby's default string comparison order, which is case-sensitive and ascending._
 
 In Ruby, use the following code to calculate the signature
 
