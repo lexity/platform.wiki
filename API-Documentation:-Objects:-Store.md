@@ -54,7 +54,7 @@
 ## Get store info
 
 ### Request
-<pre>GET {base_url}/store.json</pre>
+<pre>GET {base_url}.json</pre>
 ### Request data
 (empty)
 ### Example response
