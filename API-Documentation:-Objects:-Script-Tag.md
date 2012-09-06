@@ -116,11 +116,16 @@ If the store uninstalls your app, all of the script tags which have been added t
 
 ## Get script tags
 
-### Request
+Request
+
 <pre>GET {base_url}/script_tags.json</pre>
-### Request data
-(empty)
-### Example response
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
 <pre>HTTP/1.1 200 OK
 
 {
@@ -138,9 +143,12 @@ If the store uninstalls your app, all of the script tags which have been added t
 
 ## Create a new script tags
 
-### Request
+Request
+
 <pre>POST {base_url}/script_tags.json</pre>
-### Request data
+
+Request data
+
 <pre>
 {
   "script_tag": {
@@ -149,7 +157,9 @@ If the store uninstalls your app, all of the script tags which have been added t
   }
 }
 </pre>
-### Example response
+
+Example response
+
 <pre>HTTP/1.1 201 Created
 
 {
@@ -165,11 +175,16 @@ If the store uninstalls your app, all of the script tags which have been added t
 
 ## Count script tags
 
-### Request
+Request
+
 <pre>GET {base_url}/script_tags/count.json</pre>
-### Request data
-(empty)
-### Example response
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
 <pre>HTTP/1.1 200 OK
 
 {
@@ -179,9 +194,12 @@ If the store uninstalls your app, all of the script tags which have been added t
 
 ## Edit a script tag
 
-### Request
+Request
+
 <pre>PUT {base_url}/script_tags/{id}.json</pre>
-### Request data
+
+Request data
+
 <pre>
 {
   "script_tag": {
@@ -189,7 +207,9 @@ If the store uninstalls your app, all of the script tags which have been added t
   }
 }
 </pre>
-### Example response
+
+Example response
+
 <pre>HTTP/1.1 200 OK
 
 {
@@ -205,11 +225,16 @@ If the store uninstalls your app, all of the script tags which have been added t
 
 ## Delete a script tag
 
-### Request
+Request
+
 <pre>DELETE {base_url}/script_tags/{id}.json</pre>
-### Request data
-(empty)
-### Example response
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
 <pre>HTTP/1.1 200 OK
 
 {}
