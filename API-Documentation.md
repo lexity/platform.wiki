@@ -170,11 +170,11 @@ With your **_api key_**, **_api secret_** and the provided **_signature_**, you 
 
 1. Collect all URL query parameters (not including the signature) and URL-decode them.
 2. For each parameter and value, construct the string "_parameter_=_value_".
-3. Construct a new string called `sorted_params` by sorting these "_parameter_=_value_" strings and concatenating them together (with no delimiter).†
+3. Construct a new string called `sorted_params` by sorting these "_parameter_=_value_" strings and concatenating them together (with no delimiter).
 4. Your calculated signature is the hex digest of the md5 hash of the string with your `sorted_params` appended to the end of your `app_secret`.
 5. Ensure that the provided signature in the query string equals the calculated signature; if so, this request is legitimately coming from Lexity.
 
-† _Your sort function should match Ruby's default string comparison order, which is case-sensitive and ascending._
+_Your sort function should match Ruby's default string comparison order, which is case-sensitive and ascending._
 
 In Ruby, use the following code to calculate the signature
 
@@ -239,6 +239,8 @@ The API is implemented as JSON over HTTP/S, following the REST principles as muc
 It is rather simple to construct the URL of the API call based on the Object you want to interact with and the type of request you're making. The specific request is
 
     {HTTP_METHOD} {base_url}/{pluralized object name}[/{request specifier}].{format}[?{conditions}]
+
+_Note that the object name is pluralized because you are acting on the collection of objects. An exception to this rule is the Store object, where you only act on one Store object at a time; thus the Store object is not pluralized when constructing the request._
 
 The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the semantics of the REST operation you are using. Because we only support the JSON format at this point, `format` will be `json`. A few examples of constructed API calls are:
 
