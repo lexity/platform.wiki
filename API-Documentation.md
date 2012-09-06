@@ -122,7 +122,7 @@ A Lexity customer comes to the [Lexity App Gallery](http://lexity.com/apps) and 
 
 At the end of the Lexity app installation process, we take the **_welcome url_** for your application and redirect the merchant to your website with a collection of parameters appended. For our example app installation, the merchant will be redirected to
 
-    http://sampleapp.com/welcome?token=735c433875c919a4a7bc2b40e695b809&app_token=sample_app_key&store_url=http%3A%2F%2Fexample-store.com&pid=a123b456&timestamp=1346884490&signature=3f1e8aba4426ff6f5d5bf579a4204e60
+    http://sampleapp.com/welcome?token=735c433875c919a4a7bc2b40e695b809&app_token=sample_app_key&store_url=http%3A%2F%2Fexample-store.com&store_id=a123b456&timestamp=1346884490&signature=3f1e8aba4426ff6f5d5bf579a4204e60
 
 The parameters are used to (a) give your application information about which store installed your app and to (b) give your application the appropriate credentials in order to access the Lexity API for this store. Note that the parameters are [URL-encoded](http://en.wikipedia.org/wiki/Percent-encoding). The following table describes the parameters (after being URL-decoded):
 
@@ -144,7 +144,7 @@ The parameters are used to (a) give your application information about which sto
   <td>The URL of the store who just installed Sample App</td>
 </tr>
 <tr>
-  <td><code>pid</code></td>
+  <td><code>store_id</code></td>
   <td><code>a123b456</code></td>
   <td>The unique store id of the store who just installed Sample App</td>
 </tr>
@@ -197,7 +197,7 @@ In Ruby, use the following code to calculate the signature
      "token" => "735c433875c919a4a7bc2b40e695b809",
      "app_token" => "sample_app_key",
      "store_url" => "http%3A%2F%2Fexample-store.com",
-     "pid" => "a123b456",
+     "store_id" => "a123b456",
      "timestamp" => "1346884490",
      "signature" => "3f1e8aba4426ff6f5d5bf579a4204e60"
     }
@@ -211,9 +211,9 @@ In fact, whenever Lexity redirects a logged in merchant with your app installed 
 
 ## Using the API: Authentication
 
-You always need to provide three pieces of information when making API calls: the store's unique id (`pid`), your app's `api_token`, and a `api_password` for this store.
+You always need to provide three pieces of information when making API calls: the store's unique id (`store_id`), your app's `api_token`, and a `api_password` for this store.
 
-The `api_token` is provided to you when your application is registered with us. The store's `pid` is sent to you within the query parameters and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `api_password` for your app's API usage on behalf of the store with a given `pid` should be generated from these same query parameters.
+The `api_token` is provided to you when your application is registered with us. The store's `store_id` is sent to you within the query parameters and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `api_password` for your app's API usage on behalf of the store with a given `store_id` should be generated from these same query parameters.
 
 To generate the `api_password` for API access using this store, you take the `token` query parameter and calculate the hex digest of the md5 hash of the string with the api secret appended to the end of the token. In Ruby, the function that calculates the `api_password` looks like the following:
 
@@ -227,9 +227,9 @@ To generate the `api_password` for API access using this store, you take the `to
 
 In this section, URL sections `{wrapped_in_braces}` indicate parameter substitutions, and URL sections `[in_square_braces]` are optional.
 
-Authentication against the API uses HTTP basic authentication. With a `pid`, `api_token` and `api_password`, the base URL for all API calls is
+Authentication against the API uses HTTP basic authentication. With a `store_id`, `api_token` and `api_password`, the base URL for all API calls is
 
-    https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}
+    https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}
 
 The API is implemented as JSON over HTTP/S, following the REST principles as much as possible. This means that:
 * every object (product, script tag, order, etc.) has an ID
@@ -238,32 +238,35 @@ The API is implemented as JSON over HTTP/S, following the REST principles as muc
 
 It is rather simple to construct the URL of the API call based on the Object you want to interact with and the type of request you're making. The specific request is
 
-    {HTTP_METHOD} {base_url}/{pluralized object name}[/{request specifier}].{format}[?{conditions}]
+    {HTTP_METHOD} {base_url}[/{pluralized object name}[/{request specifier}]].{format}[?{conditions}]
 
-_Note that the object name is pluralized because you are acting on the collection of objects. An exception to this rule is the Store object, where you only act on one Store object at a time; thus the Store object is not pluralized when constructing the request._
+_Every request is always bound to a Store. If you want information about that store, you do not specify a new object name (i.e. `/store` is the object that you are referencing)._
 
 The parameter `HTTP_METHOD` is one of `GET`,`POST`,`PUT`,`DELETE` based on the semantics of the REST operation you are using. Because we only support the JSON format at this point, `format` will be `json`. A few examples of constructed API calls are:
 
+* Get information about a store:  
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}.json`
+
 * Get information about products in a particular collection:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products.json?collection_id={collection_id}`
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products.json?collection_id={collection_id}`
 
 * Modify information about an existing product:  
-    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products.json?id={product_id}`
+    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products.json?id={product_id}`
 
 * Count the total number of products for a store:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/products/count.json`
+    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products/count.json`
 
 * Add a script tag to this store:  
-    `POST https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/script_tags.json`
+    `POST https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags.json`
 
 * Remove a script tag from this store:  
-    `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{pid}/script_tags.json?id={script_tag_id}`
+    `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags.json?id={script_tag_id}`
 
 ## Using the API: Calls and Call Limits
 
 When an API request is successful, the data is returned along with the HTTP status code and status message `200 OK`. Other status codes indicate errors in your API call:
 
-* `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `api_password` and `pid`.
+* `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `api_password` and `store_id`.
 * `503 Service Unavailable` - Indicates that you are over the limit for API calls.
 
 With every successful API call, Lexity returns a header `HTTP_X_LEXITY_STORE_API_CALL_LIMIT` with the value `{n}/{m}` where `n` represents the number of calls made within the last 5 minutes, and `m` represents the call limit. Unless otherwise arranged, app developers are allowed to make 500 API calls every 5 minutes.
