@@ -151,7 +151,7 @@ The parameters are used to (a) give your application information about which sto
 <tr>
   <td><code>timestamp</code></td>
   <td><code>1346884490</code></td>
-  <td>A [UNIX timestamp](http://en.wikipedia.org/wiki/Unix_time#Encoding_time_as_a_number) with the time of the redirect</td>
+  <td>A <a href="http://en.wikipedia.org/wiki/Unix_time#Encoding_time_as_a_number">UNIX timestamp</a> with the time of the redirect (in seconds since UNIX <a href="http://en.wikipedia.org/wiki/Epoch_%28reference_date%29#Computing">Epoch</a>, midnight Jan-1-1970 GMT)</td>
 </tr>
 <tr>
   <td><code>signature</code></td>
