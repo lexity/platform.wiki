@@ -286,3 +286,5 @@ Go to the following pages for specific documentation for the different Objects y
 
 * [Objects: Store](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Store)
 * [Objects: Script Tag](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Tag)
+
+APIs for more Objects are coming soon.
