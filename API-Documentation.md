@@ -261,3 +261,10 @@ When an API request is successful, the data is returned along with the HTTP stat
 * `503 Service Unavailable` - Indicates that you are over the limit for API calls.
 
 With every successful API call, Lexity returns a header `HTTP_X_LEXITY_STORE_API_CALL_LIMIT` with the value `{n}/{m}` where `n` represents the number of calls made within the last 5 minutes, and `m` represents the call limit. Unless otherwise arranged, app developers are allowed to make 500 API calls every 5 minutes.
+
+## Using the API: Specific Object Reference
+
+Go to the following pages for specific documentation for the different Objects you can interact with:
+
+* [Objects: Store](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Store)
+* [Objects: Script Tag](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Tag)
