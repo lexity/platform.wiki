@@ -176,3 +176,41 @@ If the store uninstalls your app, all of the script tags which have been added t
   "count": 2
 }
 </pre>
+
+## Edit a script tag
+
+### Request
+<pre>PUT {base_url}/script_tags/{id}.json</pre>
+### Request data
+<pre>
+{
+  "script_tag": {
+    "src": "//my_cdn.com/my_other_script.js"
+  }
+}
+</pre>
+### Example response
+<pre>HTTP/1.1 200 OK
+
+{
+  "script_tag": {
+    "id": 123456,
+    "src": "//my_cdn.com/my_other_script.js",
+    "event": "onload",
+    "created_at": "2011-01-01T00:00:01-08:00",
+    "updated_at": "2012-01-01T00:00:01-08:00"
+  }
+}
+</pre>
+
+## Delete a script tag
+
+### Request
+<pre>DELETE {base_url}/script_tags/{id}.json</pre>
+### Request data
+(empty)
+### Example response
+<pre>HTTP/1.1 200 OK
+
+{}
+</pre>
