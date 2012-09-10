@@ -12,7 +12,7 @@ The Lexity API is a [RESTful](http://en.wikipedia.org/wiki/Representational_Stat
 
 Lexity has integrations with a number of store platforms (Shopify, Magento, and many [others](http://lexity.com/partners/platforms)) and has normalized the varied data provided by each of these platforms in order to create a representation of a _Store_. As an API developer, you will interact with a Lexity store, which in turn interacts with a store on any one of these platforms.
 
-In the process of developing our cross-platform app store, we have seen the pain involved in figuring out how to get a list of products from the different (or non-existent) APIs of Shopify, Etsy and XCart. We know how difficult it is to get the owners of these websites to put a script tag in the correct place on their site, especially when the store template language differs and the template editor is located in entirely different places on, e.g., Magneto and ProStores.
+In the process of developing our cross-platform app store, we have seen the pain involved in figuring out how to get a list of products from the different (or non-existent) APIs of Shopify, Etsy and XCart. We know how difficult it is to get the owners of these websites to put a script tag in the correct place on their site, especially when the store template language differs and the template editor is located in entirely different places on, e.g., Magento and ProStores.
 
 Lexity has persevered through this developer maze in order to create our own [App Gallery](http://lexity.com/apps). As a third-party app developer, you are the beneficiary of this&mdash;with our API, you don't even need to know the store's platform in order to write your application.
 
