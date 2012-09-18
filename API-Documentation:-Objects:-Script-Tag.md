@@ -54,7 +54,7 @@ If the store uninstalls your app, all of the script tags which have been added t
   <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
 <tr>
-  <td><code>id</code></td>
+  <td><code>updated_at</code></td>
   <td>The time at which this script was last updated.</td>
   <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
