@@ -141,7 +141,7 @@ Example response
 }
 </pre>
 
-## Create a new script tags
+## Create a new script tag
 
 Request
 
