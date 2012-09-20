@@ -288,3 +288,13 @@ Go to the following pages for specific documentation for the different Objects y
 * [Objects: Script Tag](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Tag)
 
 APIs for more Objects are coming soon.
+
+## Using the API: App Uninstallations
+
+Access to the API on behalf of a store is only valid while the app is installed on Lexity. If the app is uninstalled on Lexity, any validated API call will return the response
+
+    HTTP/1.1 403 Forbidden
+    
+    {
+      "errors": "Store has uninstalled your app"
+    }
