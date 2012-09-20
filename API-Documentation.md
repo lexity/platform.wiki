@@ -231,6 +231,10 @@ Authentication against the API uses HTTP basic authentication. With a `store_id`
 
     https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}
 
+Lexity also provides access to a Sandbox API server for your testing purposes. With a separate `sandbox_store_id`, `sandbox_api_token` and `sandbox_api_password`, the base URL for all Sandbox API calls is
+
+    https://{sandbox_api_token}:{sandbox_api_password}@sandbox-api.lexity.com/v1/store/{sandbox_store_id}
+
 The API is implemented as JSON over HTTPS, following the REST principles as much as possible. This means that:
 * every object (product, script tag, order, etc.) has an id
 * every object (product, script tag, order, etc.) has a unique URL
