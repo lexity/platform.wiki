@@ -131,7 +131,7 @@ The parameters are used to (a) give your application information about which sto
 <tr>
   <td><code>token</code></td>
   <td><code>735c433875c919a4a7bc2b40e695b809</code></td>
-  <td>The connection token for Lexity API access this store</td>
+  <td>The <i>store connection token</i> for Lexity API access this store</td>
 </tr>
 <tr>
   <td><code>app_token</code></td>
@@ -211,29 +211,29 @@ In fact, whenever Lexity redirects a logged in merchant with your app installed 
 
 ## Using the API: Authentication
 
-You always need to provide three pieces of information when making API calls: the store's unique id (`store_id`), your app's `api_token`, and a `api_password` for this store.
+You always need to provide three pieces of information when making API calls: the store's unique id (`store_id`), your app's `api_token`, and a `store_connection_password` for this store.
 
-The `api_token` is provided to you when your application is registered with us. The store's `store_id` is sent to you within the query parameters and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `api_password` for your app's API usage on behalf of the store with a given `store_id` should be generated from these same query parameters.
+The `api_token` is provided to you when your application is registered with us. The store's `store_id` is sent to you within the query parameters and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `store_connection_password` for your app's API usage on behalf of the store with a given `store_id` should be generated from these same query parameters.
 
-To generate the `api_password` for API access using this store, you take the `token` query parameter and calculate the hex digest of the md5 hash of the string with the api secret appended to the end of the token. In Ruby, the function that calculates the `api_password` looks like the following:
+To generate the `store_connection_password` for API access using this store, you take the `token` query parameter (also referred to as the `store_connection_token`) and calculate the hex digest of the md5 hash of the string with the api secret appended to the end of the token. In Ruby, the function that calculates the `store_connection_password` looks like the following:
 
     require "digest/md5"
     
-    def connection_password(token, api_secret)
-      Digest::MD5.hexdigest(token + api_secret)
+    def store_connection_password(store_connection_token, api_secret)
+      Digest::MD5.hexdigest(store_connection_token + api_secret)
     end
 
 ## Using the API: Basics
 
 In this and all following sections, strings `{wrapped_in_braces}` indicate parameter substitutions, and code strings `[in_square_braces]` are optional.
 
-Authentication against the API uses HTTP basic authentication. With a `store_id`, `api_token` and `api_password`, the base URL (`base_url`) for all API calls is
+Authentication against the API uses HTTP basic authentication. With a `store_id`, `api_token` and `store_connection_password`, the base URL (`base_url`) for all API calls is
 
-    https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}
+    https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}
 
-Lexity also provides access to a Sandbox API server for your testing purposes. With a separate `sandbox_store_id`, `sandbox_api_token` and `sandbox_api_password`, the base URL for all Sandbox API calls is
+Lexity also provides access to a Sandbox API server for your testing purposes. With a separate `sandbox_store_id`, `sandbox_api_token` and `sandbox_store_connection_password`, the base URL for all Sandbox API calls is
 
-    https://{sandbox_api_token}:{sandbox_api_password}@sandbox-api.lexity.com/v1/store/{sandbox_store_id}
+    https://{sandbox_api_token}:{sandbox_store_connection_password}@sandbox-api.lexity.com/v1/store/{sandbox_store_id}
 
 The API is implemented as JSON over HTTPS, following the REST principles as much as possible. This means that:
 * every object (product, script tag, order, etc.) has an id
@@ -257,28 +257,28 @@ _Every request is always bound to a Store. If you want information about that st
 A few examples of constructed API calls are:
 
 * Get information about a store:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}.json`
+    `GET https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}.json`
 
 * Get information about products in a particular collection:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products.json?collection_id={collection_id}`
+    `GET https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}/products.json?collection_id={collection_id}`
 
 * Modify information about an existing product:  
-    `PUT https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products/{product_id}.json`
+    `PUT https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}/products/{product_id}.json`
 
 * Count the total number of products for a store created since 1-Jan-2012:  
-    `GET https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/products/count.json?created_at_min=2012-01-01`
+    `GET https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}/products/count.json?created_at_min=2012-01-01`
 
 * Add a script tag to this store:  
-    `POST https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags.json`
+    `POST https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}/script_tags.json`
 
 * Remove a script tag from this store:  
-    `DELETE https://{api_token}:{api_password}@api.lexity.com/v1/store/{store_id}/script_tags/{script_tag_id}.json`
+    `DELETE https://{api_token}:{store_connection_password}@api.lexity.com/v1/store/{store_id}/script_tags/{script_tag_id}.json`
 
 ## Using the API: Calls and Call Limits
 
 When an API request is successful, the data is returned along with the [HTTP status code](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) and status message `200 OK` or `201 Created`. Other status codes indicate errors in your API call:
 
-* `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `api_password` and `store_id`.
+* `403 Forbidden` - Indicates that the API call is not authorized. Double check your `api_token`, `store_connection_password` and `store_id`.
 
 * `503 Service Unavailable` - Indicates that you are over the limit for API calls.
 
