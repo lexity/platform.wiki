@@ -302,3 +302,9 @@ Access to the API on behalf of a store is only valid while the app is installed 
     {
       "errors": "Store has uninstalled your app"
     }
+
+## Using the API: Testing in CURL
+
+We love CURL. Here's a sample call you can make with curl to test whether your combination of `store_id`, `api_token` and `store_connection_password` are valid (keeping `[sandbox-]` in the URL if you're testing against the sandbox):
+
+    curl -X GET -H 'Content-Type: application/json' 'https://{api_token}:{store_connection_password}@[sandbox-]api.lexity.com/v1/store/{store_id}.json'
