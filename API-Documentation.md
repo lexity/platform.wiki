@@ -122,7 +122,7 @@ A Lexity customer comes to the [Lexity App Gallery](http://lexity.com/apps) and 
 
 At the end of the Lexity app installation process, we take the **_welcome url_** for your application and redirect the merchant to your website with a collection of parameters appended. For our example app installation, the merchant will be redirected to
 
-    http://sample-app.com/welcome?token=735c433875c919a4a7bc2b40e695b809&app_token=sample_app_key&store_url=http%3A%2F%2Fexample-store.com&store_id=a123b456&timestamp=1346884490&signature=3f1e8aba4426ff6f5d5bf579a4204e60
+    http://sample-app.com/welcome?token=735c433875c919a4a7bc2b40e695b809&app_token=sample_app_key&store_url=http%3A%2F%2Fexample-store.com&pid=a123b456&timestamp=1346884490&signature=3f1e8aba4426ff6f5d5bf579a4204e60
 
 The parameters are used to (a) give your application information about which store installed your app and to (b) give your application the appropriate credentials in order to access the Lexity API for this store. Note that the parameters are [URL-encoded](http://en.wikipedia.org/wiki/Percent-encoding). The following table describes the parameters (after being URL-decoded):
 
@@ -144,9 +144,9 @@ The parameters are used to (a) give your application information about which sto
   <td>The URL of the store who just installed Sample App</td>
 </tr>
 <tr>
-  <td><code>store_id</code></td>
+  <td><code>pid</code></td>
   <td><code>a123b456</code></td>
-  <td>The unique store id of the store who just installed Sample App</td>
+  <td>The unique store id of the store who just installed Sample App. We use the variables <code>pid</code> and <code>store_id</code> interchangeably.</td>
 </tr>
 <tr>
   <td><code>timestamp</code></td>
@@ -197,7 +197,7 @@ In Ruby, use the following code to calculate the signature
      "token" => "735c433875c919a4a7bc2b40e695b809",
      "app_token" => "sample_app_key",
      "store_url" => "http%3A%2F%2Fexample-store.com",
-     "store_id" => "a123b456",
+     "pid" => "a123b456",
      "timestamp" => "1346884490",
      "signature" => "3f1e8aba4426ff6f5d5bf579a4204e60"
     }
@@ -213,7 +213,7 @@ In fact, whenever Lexity redirects a logged in merchant with your app installed 
 
 You always need to provide three pieces of information when making API calls: the store's unique id (`store_id`), your app's `api_token`, and a `store_connection_password` for this store.
 
-The `api_token` is provided to you when your application is registered with us. The store's `store_id` is sent to you within the query parameters and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `store_connection_password` for your app's API usage on behalf of the store with a given `store_id` should be generated from these same query parameters.
+The `api_token` is provided to you when your application is registered with us. The store's `store_id` is sent to you within the query parameters as the value with parameter `pid` and is described further in the section _Verifying Lexity Redirects with Signatures_ above. The `store_connection_password` for your app's API usage on behalf of the store with a given `store_id` should be generated from these same query parameters.
 
 To generate the `store_connection_password` for API access using this store, you take the `token` query parameter (also referred to as the `store_connection_token`) and calculate the hex digest of the md5 hash of the string with the api secret appended to the end of the token. In Ruby, the function that calculates the `store_connection_password` looks like the following:
 
