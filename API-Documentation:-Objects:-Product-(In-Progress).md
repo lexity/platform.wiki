@@ -131,7 +131,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>since_id</code></td>
   <td>Only show objects with <code>product_id</code> greater than this value.</td>
-  <td></td>
+  <td>Works by string comparison, even if the strings hold integers.</td>
 </tr>
 <tr>
   <td><code>created_at_min</code></td>
@@ -180,54 +180,68 @@ Example response
 
 {
   "products": [{
-    "body_html": "",
-    "tags": "Emotive, Flash Memory, MP3, Music",
-    "vendor": "Apple",
-    "title": "IPod Nano - 8GB",
-    "product_type": "Cult Products",
-    "created_at": "2012-10-16T11:31:17Z",
-    "id": "632910392",
+    "body_html": "These top quality office bamboo pots allow you to liven up a dreary workspace with color and life.  Floral decorations and a high-quality glaze make the pot aesthetic as well as functional for bringing greenery into the office.  Just fill them with rocks or gravel and water once a month.",
+    "tags": "Pottery, Bamboo, Office Decorations",
+    "vendor": "Zen Pottery",
+    "title": "Clay Bamboo Pot",
+    "product_type": "Office Planters",
+    "created_at": "2012-10-11T11:31:10Z",
+    "id": "1c38f443",
     "options": null,
     "published_at": null,
-    "updated_at": "2012-10-16T11:31:17Z",
+    "updated_at": "2012-10-14T11:12:17Z",
     "handle": null,
     "template_suffix": null,
     "variants": [{
-      "price": "199.00",
+      "price": "40.00",
       "compare_at_price": null,
-      "grams": "200",
-      "created_at": "2012-10-30T16:09:40Z",
+      "grams": "500",
+      "created_at": "2012-10-11T11:31:10Z",
       "position": null,
       "title": "Green",
       "option1": "Green",
-      "id": "39072856",
+      "id": "b4730dd8",
       "option3": null,
       "option2": null,
-      "updated_at": "2012-10-30T16:09:40Z",
+      "updated_at": "2012-10-14T11:12:17Z",
       "taxable": null,
       "fulfillment_service": null,
       "requires_shipping": null,
-      "product_id": "632910392",
-      "inventory_quantity": 30,
-      "sku": "IPOD2008GREEN",
+      "product_id": "1c38f443",
+      "inventory_quantity": 45,
+      "sku": "BMBPLNTR2012GRN",
       "inventory_management": null,
       "inventory_policy": null
     }],
     "images": [{
-      "created_at": "2012-10-30T16:09:40Z",
+      "created_at": "2012-10-11T11:31:10Z",
       "position": 2,
-      "id": "562641783",
-      "updated_at": "2012-10-30T16:09:40Z",
-      "product_id": "632910392",
-      "src": "//my_cdn.com/ipod2.png"
+      "id": "ab23327f",
+      "updated_at": "2012-10-14T11:12:17Z",
+      "product_id": "1c38f443",
+      "src": "//my_cdn.com/pot2.png"
     }, {
-      "created_at": "2012-10-30T16:09:40Z",
+      "created_at": "2012-10-11T11:31:10Z",
       "position": 1,
-      "id": "850703190",
-      "updated_at": "2012-10-30T16:09:40Z",
-      "product_id": "632910392",
-      "src": "//my_cdn.com/ipod.png"
-    }],
+      "id": "8fcd9302",
+      "updated_at": "2012-10-14T11:12:17Z",
+      "product_id": "1c38f443",
+      "src": "//my_cdn.com/pot.png"
+    }, {
+    "body_html": "A bag of colorful rocks for placing in bamboo planters.",
+    "tags": "Pottery, Bamboo, Office Decorations",
+    "vendor": "Zen Pottery",
+    "title": "Bamboo Pot Rocks",
+    "product_type": "Office Planters",
+    "created_at": "2012-10-11T11:33:38Z",
+    "id": "3b123432",
+    "options": null,
+    "published_at": null,
+    "updated_at": "2012-10-11T11:33:38Z",
+    "handle": null,
+    "template_suffix": null,
+    "variants": [],
+    "images": []
   }]
 }
 </pre>
@@ -236,7 +250,7 @@ Example response
 
 Request
 
-<pre>GET {base_url}/products/632910392.json</pre>
+<pre>GET {base_url}/products/1c38f443.json</pre>
 
 Request data
 
@@ -247,8 +261,57 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-  "product":
-}
+  "product": {
+    "body_html": "These top quality office bamboo pots allow you to liven up a dreary workspace with color and life. Floral decorations and a high-quality glaze make the pot aesthetic as well as functional for bringing greenery into the office. Just fill them with rocks or gravel and water once a month.",
+    "tags": "Pottery, Bamboo, Office Decorations",
+    "vendor": "Zen Pottery",
+    "title": "Clay Bamboo Pot",
+    "product_type": "Office Planters",
+    "created_at": "2012-10-11T11:31:10Z",
+    "id": "1c38f443",
+    "options": null,
+    "published_at": null,
+    "updated_at": "2012-10-14T11:12:17Z",
+    "handle": null,
+    "template_suffix": null,
+    "variants": [{
+      "price": "40.00",
+      "compare_at_price": null,
+      "grams": "500",
+      "created_at": "2012-10-11T11:31:10Z",
+      "position": null,
+      "title": "Green",
+      "option1": "Green",
+      "id": "b4730dd8",
+      "option3": null,
+      "option2": null,
+      "updated_at": "2012-10-14T11:12:17Z",
+      "taxable": null,
+      "fulfillment_service": null,
+      "requires_shipping": null,
+      "product_id": "1c38f443",
+      "inventory_quantity": 45,
+      "sku": "BMBPLNTR2012GRN",
+      "inventory_management": null,
+      "inventory_policy": null
+    }],
+    "images": [{
+      "created_at": "2012-10-11T11:31:10Z",
+      "position": 2,
+      "id": "ab23327f",
+      "updated_at": "2012-10-14T11:12:17Z",
+      "product_id": "1c38f443",
+      "src": "//my_cdn.com/pot2.png"
+    }, {
+      "created_at": "2012-10-11T11:31:10Z",
+      "position": 1,
+      "id": "8fcd9302",
+      "updated_at": "2012-10-14T11:12:17Z",
+      "product_id": "1c38f443",
+      "src": "//my_cdn.com/pot.png"
+    }
+    }
+
 </pre>
 
 ## Count products
