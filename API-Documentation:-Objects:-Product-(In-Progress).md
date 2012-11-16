@@ -310,7 +310,7 @@ Example response
       "product_id": "1c38f443",
       "src": "//my_cdn.com/pot.png"
     }
-    }
+}
 
 </pre>
 
