@@ -115,7 +115,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 </tr>
 <tr>
   <td><code>category_id</code></td>
-  <td>Return product(s) with the given <code>category_id</code> (or an empty list).</td>
+  <td>Return product(s) contained in the category with the given <code>category_id</code> (or an empty list).</td>
   <td>Filters via exact match.</td>
 </tr>
 <tr>
