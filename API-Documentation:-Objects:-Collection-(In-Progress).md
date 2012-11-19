@@ -89,16 +89,6 @@ Support for these fields may vary among the different platforms we support.
   <td>Works by string comparison, even if the strings hold integers.</td>
 </tr>
 <tr>
-  <td><code>created_at_min</code></td>
-  <td>Show objects created after this date.</td>
-  <td>Format: <code>YYYY-MM-DD</code></td>
-</tr>
-<tr>
-  <td><code>created_at_max</code></td>
-  <td>Show objects created before this date.</td>
-  <td>Format: <code>YYYY-MM-DD</code></td>
-</tr>
-<tr>
   <td><code>updated_at_min</code></td>
   <td>Show objects updated after this date.</td>
   <td>Format: <code>YYYY-MM-DD</code></td>
