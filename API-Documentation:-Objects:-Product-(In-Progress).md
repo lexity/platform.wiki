@@ -31,7 +31,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>handle</code></td>
   <td>Always <code>null</code>.</td>
-  <td>Not supported.</td>
+  <td>Not yet supported.</td>
 <tr>
 <tr>
   <td><code>id</code></td>
@@ -46,12 +46,12 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>published_at</code></td>
   <td>Always <code>null</code>.</td>
-  <td>Not supported.</td>
+  <td>Not yet supported.</td>
 <tr>
 <tr>
   <td><code>template_suffix</code></td>
   <td>Always <code>null</code>.</td>
-  <td>Not supported.</td>
+  <td>Not yet supported.</td>
 <tr>
 <tr>
   <td><code>title</code></td>
@@ -86,9 +86,11 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>options</code></td>
   <td>Always <code>null</code>.</td>
-  <td>Not supported.</td>
+  <td>Not yet supported.</td>
 <tr>
 </tbody></table>
+
+Support for these fields may vary among the different platforms we support.
 
 ### Query Parameters Available for this Object:
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
