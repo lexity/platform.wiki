@@ -99,11 +99,6 @@ Support for these fields may vary among the different platforms we support.
   <td>Filters via exact match.</td>
 </tr>
 <tr>
-  <td><code>store_id</code></td>
-  <td>Return product(s) with the given <code>store_id</code> (or an empty list).</td>
-  <td>Filters via exact match.</td>
-</tr>
-<tr>
   <td><code>vendor</code></td>
   <td>Return product(s) with the given <code>vendor</code> (or an empty list).</td>
   <td>Filters via exact match.</td>
