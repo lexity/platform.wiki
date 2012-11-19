@@ -66,7 +66,47 @@ Support for these fields may vary among the different platforms we support.
 <tr>
   <td><code>product_id</code></td>
   <td>Show all collections containing the product with the given product_id.</td>
-  <td>Returns all products by default.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>title</code></td>
+  <td>Show all collections with the given title.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>limit</code></td>
+  <td>Limit of number of prodcuts in the response.</td>
+  <td>Defaults to <code>50</code>, maximum allowed value is <code>250</code>.</td>
+</tr>
+<tr>
+  <td><code>page</code></td>
+  <td>For paginated responses, the page to show.</td>
+  <td>Defaults to <code>1</code>.</td>
+</tr>
+<tr>
+  <td><code>since_id</code></td>
+  <td>Only show objects with <code>product_id</code> greater than this value.</td>
+  <td>Works by string comparison, even if the strings hold integers.</td>
+</tr>
+<tr>
+  <td><code>created_at_min</code></td>
+  <td>Show objects created after this date.</td>
+  <td>Format: <code>YYYY-MM-DD</code></td>
+</tr>
+<tr>
+  <td><code>created_at_max</code></td>
+  <td>Show objects created before this date.</td>
+  <td>Format: <code>YYYY-MM-DD</code></td>
+</tr>
+<tr>
+  <td><code>updated_at_min</code></td>
+  <td>Show objects updated after this date.</td>
+  <td>Format: <code>YYYY-MM-DD</code></td>
+</tr>
+<tr>
+  <td><code>updated_at_max</code></td>
+  <td>Show objects updated before this date.</td>
+  <td>Format: <code>YYYY-MM-DD</code></td>
 </tr>
 <tr>
   <td><code>fields</code></td>
