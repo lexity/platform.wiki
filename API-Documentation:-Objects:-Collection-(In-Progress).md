@@ -75,7 +75,7 @@ Support for these fields may vary among the different platforms we support.
 </tr>
 <tr>
   <td><code>limit</code></td>
-  <td>Limit of number of prodcuts in the response.</td>
+  <td>Limit of number of objects in the response.</td>
   <td>Defaults to <code>50</code>, maximum allowed value is <code>250</code>.</td>
 </tr>
 <tr>
