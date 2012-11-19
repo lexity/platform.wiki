@@ -104,8 +104,8 @@ Support for these fields may vary among the different platforms we support.
   <td>Filters via exact match.</td>
 </tr>
 <tr>
-  <td><code>type</code></td>
-  <td>Return product(s) with the given <code>type</code> (or an empty list).</td>
+  <td><code>product_type</code></td>
+  <td>Return product(s) with the given <code>product_type</code> (or an empty list).</td>
   <td>Filters via exact match.</td>
 </tr>
 <tr>
