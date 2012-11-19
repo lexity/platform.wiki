@@ -94,11 +94,6 @@ Support for these fields may vary among the different platforms we support.
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tbody>
 <tr>
-  <td><code>product_id</code></td>
-  <td>Return product(s) with the given <code>product_id</code> (or an empty list).</td>
-  <td>Filters via exact match.</td>
-</tr>
-<tr>
   <td><code>vendor</code></td>
   <td>Return product(s) with the given <code>vendor</code> (or an empty list).</td>
   <td>Filters via exact match.</td>
