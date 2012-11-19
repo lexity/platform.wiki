@@ -1,5 +1,3 @@
-# Script Tag
-
 [Go back](http://github.com/lexity/platform/wiki/API-Documentation) to read introductory information and usage guidelines about the API.
 
 ### Object name
