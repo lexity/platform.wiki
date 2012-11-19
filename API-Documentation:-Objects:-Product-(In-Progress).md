@@ -10,7 +10,7 @@
 
 ### Object Description
 
-A **Product** is an item for sale by the merchant.  It is not necessarily purchaseable - for items with product **variants**, only the variants are purchaseable.  For example, an iPhone might be a product, with variants "white" and "black", and the customer must choose a variant to buy.
+A **Product** is an item for sale by the merchant.  It is not necessarily purchaseable - for items with product **variants**, only the variants are purchaseable.  For example, a tshirt might be a product, with variants for each color and size, and the customer must choose a variant to buy.
 
 The Lexity implementation of this API is intended to be familiar to Shopify developers, and so the fields that a product may contain are the same as those currently offered by Shopify.  Because we do not store all of the data that Shopify does, some of these fields may be null.  The provided fields are:
 
@@ -91,6 +91,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 Support for these fields may vary among the different platforms we support.
 
 ### Query Parameters Available for this Object:
+
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tbody>
 <tr>
