@@ -6,7 +6,7 @@
 
 ### Associated _Capabilities_
 
-    read_custom_collection  <!--- TODO: Is this the right name? -->
+    read_custom_collection
 
 ### Object Description
 
@@ -18,74 +18,44 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tbody>
 <tr>
   <td><code>body_html</code></td>
-  <td>The displayable description of the product.</td>
+  <td>The displayable description of the collection.</td>
   <td></td>
-<tr>
-<tr>
-  <td><code>created_at</code></td>
-  <td>The date that the product was first added.</td>
-  <td></td>
-<tr>
+</tr>
 <tr>
   <td><code>handle</code></td>
-  <td>Always <code>null</code>.</td>
-  <td>Not yet supported.</td>
-<tr>
+  <td></td>
+  <td></td>
+</tr>
 <tr>
   <td><code>id</code></td>
-  <td>A string holding the platform-specific unique product id.</td>
   <td></td>
-<tr>
-<tr>
-  <td><code>product_type</code></td>
-  <td>A string describing the general type of the product.</td>
-  <td>Often but not always related to a collection that the product is in.</td>
-<tr>
+  <td></td>
+</tr>
 <tr>
   <td><code>published_at</code></td>
-  <td>Always <code>null</code>.</td>
-  <td>Not yet supported.</td>
+  <td></td>
+  <td></td>
+</tr>
 <tr>
+  <td><code>sort_order</code></td>
+  <td></td>
+  <td></td>
+</tr>
 <tr>
   <td><code>template_suffix</code></td>
-  <td>Always <code>null</code>.</td>
-  <td>Not yet supported.</td>
-<tr>
+  <td></td>
+  <td></td>
+</tr>
 <tr>
   <td><code>title</code></td>
-  <td>The name of the product</td>
   <td></td>
-<tr>
+  <td></td>
+</tr>
 <tr>
   <td><code>updated_at</code></td>
-  <td>The date the product was last updated.</td>
   <td></td>
-<tr>
-<tr>
-  <td><code>vendor</code></td>
-  <td>The manufacturer of the product.</td>
   <td></td>
-<tr>
-<tr>
-  <td><code>tags</code></td>
-  <td>Zero or more product attributes, separated by commas.</td>
-  <td></td>
-<tr>
-<tr>
-  <td><code>variants</code></td>
-  <td>An embedded list of all product variants for this product.</td>
-  <td></td>
-<tr>
-<tr>
-  <td><code>images</code></td>
-  <td>An embedded list of all product images for this product.</td>
-  <td></td>
-<tr>
-<tr>
-  <td><code>options</code></td>
-  <td>Always <code>null</code>.</td>
-  <td>Not yet supported.</td>
-<tr>
+</tr>
 </tbody></table>
 
 Support for these fields may vary among the different platforms we support.
