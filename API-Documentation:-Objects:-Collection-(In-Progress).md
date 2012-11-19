@@ -23,37 +23,37 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 </tr>
 <tr>
   <td><code>handle</code></td>
-  <td></td>
-  <td></td>
+  <td> Always <code>null</code>.</td>
+  <td> Not yet supported.       </td>
 </tr>
 <tr>
   <td><code>id</code></td>
-  <td></td>
+  <td>The platform-specific unique product id, as a string.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>published_at</code></td>
-  <td></td>
-  <td></td>
+  <td> Always <code>null</code>.</td>
+  <td> Not yet supported.       </td>
 </tr>
 <tr>
   <td><code>sort_order</code></td>
-  <td></td>
-  <td></td>
+  <td> Always <code>null</code>.</td>
+  <td> Not yet supported.       </td>
 </tr>
 <tr>
   <td><code>template_suffix</code></td>
-  <td></td>
-  <td></td>
+  <td> Always <code>null</code>.</td>
+  <td> Not yet supported.       </td>
 </tr>
 <tr>
   <td><code>title</code></td>
-  <td></td>
+  <td>The name of the collection.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>updated_at</code></td>
-  <td></td>
+  <td>The date the collection was last updated.</td>
   <td></td>
 </tr>
 </tbody></table>
