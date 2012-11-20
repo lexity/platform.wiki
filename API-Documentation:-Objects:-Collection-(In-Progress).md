@@ -24,7 +24,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>handle</code></td>
   <td> Always <code>null</code>.</td>
-  <td> Not yet supported.       </td>
+  <td> Not yet supported. </td>
 </tr>
 <tr>
   <td><code>id</code></td>
@@ -34,17 +34,17 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>published_at</code></td>
   <td> Always <code>null</code>.</td>
-  <td> Not yet supported.       </td>
+  <td> Not yet supported. </td>
 </tr>
 <tr>
   <td><code>sort_order</code></td>
   <td> Always <code>null</code>.</td>
-  <td> Not yet supported.       </td>
+  <td> Not yet supported. </td>
 </tr>
 <tr>
   <td><code>template_suffix</code></td>
   <td> Always <code>null</code>.</td>
-  <td> Not yet supported.       </td>
+  <td> Not yet supported. </td>
 </tr>
 <tr>
   <td><code>title</code></td>
