@@ -75,7 +75,7 @@ Support for these fields may vary among the different platforms we support.
 </tr>
 <tr>
   <td><code>fields</code></td>
-  <td>Comma-separated string with the fields you want returned in the response body.</td>
+  <td>Comma-separated string with the fields to be returned in the response body.</td>
   <td>Returns all fields by default.</td>
 </tr>
 </tbody></table>
