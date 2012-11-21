@@ -74,12 +74,12 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>variants</code></td>
   <td>An embedded list of all product variants for this product.</td>
-  <td></td>
+  <td>See <a href="https://github.com/lexity/platform/wiki/API-Documentation:-Object:-Product-Variant-(In-Progress)">Product Variants</a>.</td>
 <tr>
 <tr>
   <td><code>images</code></td>
   <td>An embedded list of all product images for this product.</td>
-  <td></td>
+  <td>See <a href="https://github.com/lexity/platform/wiki/API-Documentation:-Object:-Product-Image-(In-Progress)">Product Images</a>.</td>
 <tr>
 <tr>
   <td><code>options</code></td>
