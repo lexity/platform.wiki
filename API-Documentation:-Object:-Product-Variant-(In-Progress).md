@@ -26,7 +26,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>created_at</code></td>
   <td>The date this object was created.</td>
-  <td></td>
+  <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
 <tr>
   <td><code>fulfillment_service</code></td>
@@ -106,7 +106,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tr>
   <td><code>updated_at</code></td>
   <td>The date that this variant was last updated.</td>
-  <td></td>
+  <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
 <tr>
   <td><code>inventory_quantity</code></td>
