@@ -142,3 +142,110 @@ Support for these fields may vary among the different platforms we support.
   <td>Returns all fields by default.</td>
 </tr>
 </tbody></table>
+
+***
+
+# Available API Interactions
+
+## Get all variants for a product
+
+Request
+
+<pre>GET {base_url}/products/{product_id}/variants.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+    variants: [
+        {
+        taxable: null,
+        product_id: "11968542",
+        id: "30426592",
+        fulfillment_service: null,
+        inventory_quantity: 5,
+        price: "19.00",
+        grams: null,
+        updated_at: "2010-05-14T02:02:42Z",
+        sku: null,
+        inventory_policy: null,
+        compare_at_price: null,
+        created_at: "2010-05-14T02:02:42Z",
+        requires_shipping: null,
+        inventory_management: null,
+        option1: "Medium",
+        position: null,
+        option2: "",
+        option3: "",
+        title: "Medium"
+    }
+    ]
+}
+
+</pre>
+
+## Get a variant by id
+
+Request
+
+<pre>GET {base_url}/products/{product_id}/variants/{variant_id}.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+    variant: {
+        taxable: null,
+        product_id: "11968542",
+        id: "30426592",
+        fulfillment_service: null,
+        inventory_quantity: 5,
+        price: "19.00",
+        grams: null,
+        updated_at: "2010-05-14T02:02:42Z",
+        sku: null,
+        inventory_policy: null,
+        compare_at_price: null,
+        created_at: "2010-05-14T02:02:42Z",
+        requires_shipping: null,
+        inventory_management: null,
+        option1: "Medium",
+        position: null,
+        option2: "",
+        option3: "",
+        title: "Medium"
+    }
+}
+
+
+</pre>
+
+## Count variants
+
+Request
+
+<pre>GET {base_url}/variants/count.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+  "count": 1
+}
+
+</pre>
