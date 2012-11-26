@@ -10,7 +10,7 @@
 
 ### Object Description
 
-A **Product** is an item for sale by the merchant.  It is not necessarily purchaseable - for items with product **variants**, only the variants are purchaseable.  For example, a t-shirt might be a product, with variants for each color and size, and the customer must choose a variant to buy.
+A **Product** is an item for sale by the merchant.  It is not by itself purcaseable - only **Product Variants** can be bought.  For example, a t-shirt might be a product, with variants for each color and size, and the customer must choose a variant to buy.
 
 The Lexity implementation of this API is intended to be familiar to Shopify developers, and so the fields that a product may contain are the same as those currently offered by Shopify.  Because we do not store all of the data that Shopify does, some of these fields may be null.  The provided fields are:
 
@@ -170,78 +170,94 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-  "products": [{
-    "body_html": "These top quality office bamboo pots allow you to liven up a dreary workspace with color and life.  Floral decorations and a high-quality glaze make the pot aesthetic as well as functional for bringing greenery into the office.  Just fill them with rocks or gravel and water once a month.",
-    "tags": "Pottery, Bamboo, Office Decorations",
-    "vendor": "Zen Pottery",
-    "title": "Clay Bamboo Pot",
-    "product_type": "Office Planters",
-    "created_at": "2012-10-11T11:31:10Z",
-    "id": "1c38f443",
-    "options": null,
-    "published_at": null,
-    "updated_at": "2012-10-14T11:12:17Z",
-    "handle": null,
-    "template_suffix": null,
-    "variants": [{
-      "price": "40.00",
-      "compare_at_price": null,
-      "grams": "500",
-      "created_at": "2012-10-11T11:31:10Z",
-      "position": null,
-      "title": "Green",
-      "option1": "Green",
-      "id": "b4730dd8",
-      "option3": null,
-      "option2": null,
-      "updated_at": "2012-10-14T11:12:17Z",
-      "taxable": null,
-      "fulfillment_service": null,
-      "requires_shipping": null,
-      "product_id": "1c38f443",
-      "inventory_quantity": 45,
-      "sku": "BMBPLNTR2012GRN",
-      "inventory_management": null,
-      "inventory_policy": null
-    }],
-    "images": [{
-      "created_at": "2012-10-11T11:31:10Z",
-      "position": 2,
-      "id": "ab23327f",
-      "updated_at": "2012-10-14T11:12:17Z",
-      "product_id": "1c38f443",
-      "src": "//my_cdn.com/pot2.png"
-    }, {
-      "created_at": "2012-10-11T11:31:10Z",
-      "position": 1,
-      "id": "8fcd9302",
-      "updated_at": "2012-10-14T11:12:17Z",
-      "product_id": "1c38f443",
-      "src": "//my_cdn.com/pot.png"
-    }, {
-    "body_html": "A bag of colorful rocks for placing in bamboo planters.",
-    "tags": "Pottery, Bamboo, Office Decorations",
-    "vendor": "Zen Pottery",
-    "title": "Bamboo Pot Rocks",
-    "product_type": "Office Planters",
-    "created_at": "2012-10-11T11:33:38Z",
-    "id": "3b123432",
-    "options": null,
-    "published_at": null,
-    "updated_at": "2012-10-11T11:33:38Z",
-    "handle": null,
-    "template_suffix": null,
-    "variants": [],
-    "images": []
-  }]
+    products: [
+        {
+        handle: null,
+        body_html: "<p>So this is a product.</p> <p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description. To edit the description of this product or to create a new product you can go to the <a href=" / admin / products ">Products Tab</a> of the administration menu.</p> <p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site. There is a two step process to do this.</p> <p>First you need to add your products to a Collection. A Collection is an easy way to group products together. If you go to the <a href=" / admin / collections ">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p> <p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=" / admin / links ">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p> <p>Good luck with your shop!</p>",
+        id: "11968542",
+        product_type: "Shirts",
+        published_at: null,
+        updated_at: "2010-05-14T02:02:42Z",
+        vendor: "Shopify",
+        created_at: "2010-05-14T02:02:42Z",
+        tags: "Demo, T-Shirt",
+        images: [],
+        template_suffix: null,
+        variants: [
+            {
+            id: "30426592",
+            product_id: "11968542",
+            taxable: null,
+            inventory_quantity: 5,
+            fulfillment_service: null,
+            updated_at: "2010-05-14T02:02:42Z",
+            grams: null,
+            price: "19.00",
+            inventory_policy: null,
+            sku: null,
+            created_at: "2010-05-14T02:02:42Z",
+            compare_at_price: null,
+            inventory_management: null,
+            requires_shipping: null,
+            title: "Medium",
+            option3: "",
+            option2: "",
+            position: null,
+            option1: "Medium"
+        }
+        ],
+        options: null,
+        title: "Vision-oriented exuding adapter"
+    },
+        {
+        handle: null,
+        body_html: "<p>So this is a product.</p> <p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description. To edit the description of this product or to create a new product you can go to the <a href=" / admin / products ">Products Tab</a> of the administration menu.</p> <p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site. There is a two step process to do this.</p> <p>First you need to add your products to a Collection. A Collection is an easy way to group products together. If you go to the <a href=" / admin / collections ">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p> <p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=" / admin / links ">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p> <p>Good luck with your shop!</p>",
+        id: "11968552",
+        product_type: "Shirts",
+        published_at: null,
+        updated_at: "2010-05-14T02:02:41Z",
+        vendor: "Shopify",
+        created_at: "2010-05-14T02:02:41Z",
+        tags: "Demo, T-Shirt",
+        images: [],
+        template_suffix: null,
+        variants: [
+            {
+            id: "30426602",
+            product_id: "11968552",
+            taxable: null,
+            inventory_quantity: 5,
+            fulfillment_service: null,
+            updated_at: "2010-05-14T02:02:41Z",
+            grams: null,
+            price: "19.00",
+            inventory_policy: null,
+            sku: null,
+            created_at: "2010-05-14T02:02:41Z",
+            compare_at_price: null,
+            inventory_management: null,
+            requires_shipping: null,
+            title: "Medium",
+            option3: "",
+            option2: "",
+            position: null,
+            option1: "Medium"
+        }
+        ],
+        options: null,
+        title: "Optimized client-driven migration"
+    }
+    ]
 }
+
+
 </pre>
 
 ## Get a product by id
 
 Request
 
-<pre>GET {base_url}/products/1c38f443.json</pre>
+<pre>GET {base_url}/products/{product_id}.json</pre>
 
 Request data
 
@@ -252,54 +268,43 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-  "product": {
-    "body_html": "These top quality office bamboo pots allow you to liven up a dreary workspace with color and life. Floral decorations and a high-quality glaze make the pot aesthetic as well as functional for bringing greenery into the office. Just fill them with rocks or gravel and water once a month.",
-    "tags": "Pottery, Bamboo, Office Decorations",
-    "vendor": "Zen Pottery",
-    "title": "Clay Bamboo Pot",
-    "product_type": "Office Planters",
-    "created_at": "2012-10-11T11:31:10Z",
-    "id": "1c38f443",
-    "options": null,
-    "published_at": null,
-    "updated_at": "2012-10-14T11:12:17Z",
-    "handle": null,
-    "template_suffix": null,
-    "variants": [{
-      "price": "40.00",
-      "compare_at_price": null,
-      "grams": "500",
-      "created_at": "2012-10-11T11:31:10Z",
-      "position": null,
-      "title": "Green",
-      "option1": "Green",
-      "id": "b4730dd8",
-      "option3": null,
-      "option2": null,
-      "updated_at": "2012-10-14T11:12:17Z",
-      "taxable": null,
-      "fulfillment_service": null,
-      "requires_shipping": null,
-      "product_id": "1c38f443",
-      "inventory_quantity": 45,
-      "sku": "BMBPLNTR2012GRN",
-      "inventory_management": null,
-      "inventory_policy": null
-    }],
-    "images": [{
-      "created_at": "2012-10-11T11:31:10Z",
-      "position": 2,
-      "id": "ab23327f",
-      "updated_at": "2012-10-14T11:12:17Z",
-      "product_id": "1c38f443",
-      "src": "//my_cdn.com/pot2.png"
-    }, {
-      "created_at": "2012-10-11T11:31:10Z",
-      "position": 1,
-      "id": "8fcd9302",
-      "updated_at": "2012-10-14T11:12:17Z",
-      "product_id": "1c38f443",
-      "src": "//my_cdn.com/pot.png"
+    product: {
+        handle: null,
+        body_html: "<p>So this is a product.</p> <p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description. To edit the description of this product or to create a new product you can go to the <a href=" / admin / products ">Products Tab</a> of the administration menu.</p> <p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site. There is a two step process to do this.</p> <p>First you need to add your products to a Collection. A Collection is an easy way to group products together. If you go to the <a href=" / admin / collections ">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p> <p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=" / admin / links ">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p> <p>Good luck with your shop!</p>",
+        id: "11968542",
+        product_type: "Shirts",
+        published_at: null,
+        updated_at: "2010-05-14T02:02:42Z",
+        vendor: "Shopify",
+        created_at: "2010-05-14T02:02:42Z",
+        tags: "Demo, T-Shirt",
+        images: [],
+        template_suffix: null,
+        variants: [
+            {
+            id: "30426592",
+            product_id: "11968542",
+            taxable: null,
+            inventory_quantity: 5,
+            fulfillment_service: null,
+            updated_at: "2010-05-14T02:02:42Z",
+            grams: null,
+            price: "19.00",
+            inventory_policy: null,
+            sku: null,
+            created_at: "2010-05-14T02:02:42Z",
+            compare_at_price: null,
+            inventory_management: null,
+            requires_shipping: null,
+            title: "Medium",
+            option3: "",
+            option2: "",
+            position: null,
+            option1: "Medium"
+        }
+        ],
+        options: null,
+        title: "Vision-oriented exuding adapter"
     }
 }
 
@@ -320,6 +325,7 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-  "count": 2
+  "count": 100
 }
+
 </pre>
