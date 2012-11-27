@@ -6,7 +6,7 @@
 
 ### Associated _Capabilities_
 
-    read_collect
+    read_products
 
 ### Object Description
 
