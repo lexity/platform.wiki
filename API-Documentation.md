@@ -291,6 +291,11 @@ Go to the following pages for specific documentation for the different Objects y
 * [Objects: Store](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Store)
 * [Objects: Script Tag](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Tag)
 * [Objects: Script Blob](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Blob)
+* [Objects: Product](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Product)
+* [Objects: Product Variant](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Product-Variant)
+* [Objects: Product Image](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Product-Image)
+* [Objects: Collection](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Collection)
+* [Objects: Collect](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Collect)
 
 APIs for more Objects are coming soon.
 
