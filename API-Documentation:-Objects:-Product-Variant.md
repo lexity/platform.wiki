@@ -20,8 +20,8 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <tbody>
 <tr>
   <td><code>compare_at_price</code></td>
-  <td><!---TODO what is this?--></td>
-  <td></td>
+  <td>A price to compare the current price to.</td>
+  <td>This could be the MSRP, or the regular price if the object is currently on sale, or something else. </td>
 </tr>
 <tr>
   <td><code>created_at</code></td>
