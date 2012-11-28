@@ -77,3 +77,63 @@ Support for these fields may vary among the different platforms we support.
   <td>Returns all fields by default.</td>
 </tr>
 </tbody></table>
+
+***
+
+# Available API Interactions
+
+## Get all images for a product
+
+Request
+
+<pre>GET {base_url}/products/{product_id}/images.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+
+
+</pre>
+
+## Get a image by id
+
+Request
+
+<pre>GET {base_url}/products/{product_id}/images/{image_id}.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+
+
+</pre>
+
+## Count images
+
+Request
+
+<pre>GET {base_url}/images/count.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+  "count": 1
+}
+
+</pre>

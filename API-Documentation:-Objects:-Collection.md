@@ -104,3 +104,96 @@ Support for these fields may vary among the different platforms we support.
   <td>Returns all fields by default.</td>
 </tr>
 </tbody></table>
+
+***
+
+# Available API Interactions
+
+## Get all collections
+
+Request
+
+<pre>GET {base_url}/custom_collections.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+
+{
+    "custom_collections": [{
+        "updated_at": "2010-05-14T02:02:36Z",
+        "sort_order": null,
+        "title": "Frontpage",
+        "body_html": "",
+        "id": "1602302",
+        "template_suffix": null,
+        "handle": null,
+        "published_at": null
+    }, {
+        "updated_at": "2010-05-14T02:02:36Z",
+        "sort_order": null,
+        "title": "Free Shipping",
+        "body_html": "",
+        "id": "1805462",
+        "template_suffix": null,
+        "handle": null,
+        "published_at": null
+    }]
+}
+
+
+</pre>
+
+## Get a collection by id
+
+Request
+
+<pre>GET {base_url}/custom_collections/{collection_id}.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+    "custom_collection": {
+        "updated_at": "2010-05-14T02:02:36Z",
+        "sort_order": null,
+        "title": "Frontpage",
+        "body_html": "",
+        "id": "1602302",
+        "template_suffix": null,
+        "handle": null,
+        "published_at": null
+    }
+}
+
+</pre>
+
+## Count products
+
+Request
+
+<pre>GET {base_url}/products/count.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+  "count": 2
+}
+
+</pre>

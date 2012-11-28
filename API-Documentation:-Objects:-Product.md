@@ -170,86 +170,113 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-    products: [
-        {
-        handle: null,
-        body_html: "&lt;p&gt;So this is a product.&lt;/p&gt; &lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description. To edit the description of this product or to create a new product you can go to the &lt;a href="/admin/products"&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt; &lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site. There is a two step process to do this.&lt;/p&gt; &lt;p&gt;First you need to add your products to a Collection. A Collection is an easy way to group products together. If you go to the &lt;a href=" / admin / collections "&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt; &lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=" / admin / links "&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt; &lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        id: "11968542",
-        product_type: "Shirts",
-        published_at: null,
-        updated_at: "2010-05-14T02:02:42Z",
-        vendor: "Shopify",
-        created_at: "2010-05-14T02:02:42Z",
-        tags: "Demo, T-Shirt",
-        images: [],
-        template_suffix: null,
-        variants: [
-            {
-            id: "30426592",
-            product_id: "11968542",
-            taxable: null,
-            inventory_quantity: 5,
-            fulfillment_service: null,
-            updated_at: "2010-05-14T02:02:42Z",
-            grams: null,
-            price: "19.00",
-            inventory_policy: null,
-            sku: null,
-            created_at: "2010-05-14T02:02:42Z",
-            compare_at_price: null,
-            inventory_management: null,
-            requires_shipping: null,
-            title: "Medium",
-            option3: "",
-            option2: "",
-            position: null,
-            option1: "Medium"
-        }
-        ],
-        options: null,
-        title: "Vision-oriented exuding adapter"
-    },
-        {
-        handle: null,
-        body_html: "&lt;p&gt;So this is a product.&lt;/p&gt; &lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description. To edit the description of this product or to create a new product you can go to the &lt;a href=" / admin / products "&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt; &lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site. There is a two step process to do this.&lt;/p&gt; &lt;p&gt;First you need to add your products to a Collection. A Collection is an easy way to group products together. If you go to the &lt;a href=" / admin / collections "&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt; &lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=" / admin / links "&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt; &lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        id: "11968552",
-        product_type: "Shirts",
-        published_at: null,
-        updated_at: "2010-05-14T02:02:41Z",
-        vendor: "Shopify",
-        created_at: "2010-05-14T02:02:41Z",
-        tags: "Demo, T-Shirt",
-        images: [],
-        template_suffix: null,
-        variants: [
-            {
-            id: "30426602",
-            product_id: "11968552",
-            taxable: null,
-            inventory_quantity: 5,
-            fulfillment_service: null,
-            updated_at: "2010-05-14T02:02:41Z",
-            grams: null,
-            price: "19.00",
-            inventory_policy: null,
-            sku: null,
-            created_at: "2010-05-14T02:02:41Z",
-            compare_at_price: null,
-            inventory_management: null,
-            requires_shipping: null,
-            title: "Medium",
-            option3: "",
-            option2: "",
-            position: null,
-            option1: "Medium"
-        }
-        ],
-        options: null,
-        title: "Optimized client-driven migration"
-    }
-    ]
+    "products": [{
+        "updated_at": "2010-05-14T02:02:42Z",
+        "title": "Vision-oriented exuding adapter",
+        "body_html": "<p>So this is a product.</p>\n<p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the <a href=\"/admin/products\">Products Tab</a> of the administration menu.</p>\n<p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.</p>\n<p>First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the <a href=\"/admin/collections\">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p>\n<p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=\"/admin/links\">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p>\n<p>Good luck with your shop!</p>",
+        "vendor": "Shopify",
+        "product_type": "Shirts",
+        "images": [],
+        "tags": "Demo, T-Shirt",
+        "variants": [{
+            "updated_at": "2010-05-14T02:02:42Z",
+            "product_id": "11968542",
+            "taxable": null,
+            "title": "Medium",
+            "fulfillment_service": null,
+            "price": "19.00",
+            "inventory_management": null,
+            "inventory_policy": null,
+            "requires_shipping": null,
+            "grams": null,
+            "position": null,
+            "option3": "",
+            "option2": "",
+            "option1": "Medium",
+            "id": "30426592",
+            "inventory_quantity": 5,
+            "created_at": "2010-05-14T02:02:42Z",
+            "compare_at_price": null,
+            "sku": null
+        }],
+        "options": null,
+        "id": "11968542",
+        "template_suffix": null,
+        "handle": null,
+        "created_at": "2010-05-14T02:02:42Z",
+        "published_at": null
+    }, {
+        "updated_at": "2010-05-14T02:02:41Z",
+        "title": "Optimized client-driven migration",
+        "body_html": "<p>So this is a product.</p>\n<p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the <a href=\"/admin/products\">Products Tab</a> of the administration menu.</p>\n<p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.</p>\n<p>First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the <a href=\"/admin/collections\">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p>\n<p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=\"/admin/links\">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p>\n<p>Good luck with your shop!</p>",
+        "vendor": "Shopify",
+        "product_type": "Shirts",
+        "images": [],
+        "tags": "Demo, T-Shirt",
+        "variants": [{
+            "updated_at": "2010-05-14T02:02:41Z",
+            "product_id": "11968552",
+            "taxable": null,
+            "title": "Medium",
+            "fulfillment_service": null,
+            "price": "19.00",
+            "inventory_management": null,
+            "inventory_policy": null,
+            "requires_shipping": null,
+            "grams": null,
+            "position": null,
+            "option3": "",
+            "option2": "",
+            "option1": "Medium",
+            "id": "30426602",
+            "inventory_quantity": 5,
+            "created_at": "2010-05-14T02:02:41Z",
+            "compare_at_price": null,
+            "sku": null
+        }],
+        "options": null,
+        "id": "11968552",
+        "template_suffix": null,
+        "handle": null,
+        "created_at": "2010-05-14T02:02:41Z",
+        "published_at": null
+    }, {
+        "updated_at": "2010-05-14T02:02:42Z",
+        "title": "Vision-oriented tertiary monitoring",
+        "body_html": "<p>So this is a product.</p>\n<p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the <a href=\"/admin/products\">Products Tab</a> of the administration menu.</p>\n<p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.</p>\n<p>First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the <a href=\"/admin/collections\">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p>\n<p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=\"/admin/links\">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p>\n<p>Good luck with your shop!</p>",
+        "vendor": "Shopify",
+        "product_type": "Shirts",
+        "images": [],
+        "tags": "Demo, T-Shirt",
+        "variants": [{
+            "updated_at": "2010-05-14T02:02:42Z",
+            "product_id": "11968562",
+            "taxable": null,
+            "title": "Medium",
+            "fulfillment_service": null,
+            "price": "19.00",
+            "inventory_management": null,
+            "inventory_policy": null,
+            "requires_shipping": null,
+            "grams": null,
+            "position": null,
+            "option3": "",
+            "option2": "",
+            "option1": "Medium",
+            "id": "30426612",
+            "inventory_quantity": 5,
+            "created_at": "2010-05-14T02:02:42Z",
+            "compare_at_price": null,
+            "sku": null
+        }],
+        "options": null,
+        "id": "11968562",
+        "template_suffix": null,
+        "handle": null,
+        "created_at": "2010-05-14T02:02:42Z",
+        "published_at": null
+    }]
 }
-
 
 </pre>
 
@@ -268,43 +295,41 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-    product: {
-        handle: null,
-        body_html: "&lt;p&gt;So this is a product.&lt;/p&gt; &lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description. To edit the description of this product or to create a new product you can go to the &lt;a href=" / admin / products "&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt; &lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site. There is a two step process to do this.&lt;/p&gt; &lt;p&gt;First you need to add your products to a Collection. A Collection is an easy way to group products together. If you go to the &lt;a href=" / admin / collections "&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt; &lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=" / admin / links "&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt; &lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        id: "11968542",
-        product_type: "Shirts",
-        published_at: null,
-        updated_at: "2010-05-14T02:02:42Z",
-        vendor: "Shopify",
-        created_at: "2010-05-14T02:02:42Z",
-        tags: "Demo, T-Shirt",
-        images: [],
-        template_suffix: null,
-        variants: [
-            {
-            id: "30426592",
-            product_id: "11968542",
-            taxable: null,
-            inventory_quantity: 5,
-            fulfillment_service: null,
-            updated_at: "2010-05-14T02:02:42Z",
-            grams: null,
-            price: "19.00",
-            inventory_policy: null,
-            sku: null,
-            created_at: "2010-05-14T02:02:42Z",
-            compare_at_price: null,
-            inventory_management: null,
-            requires_shipping: null,
-            title: "Medium",
-            option3: "",
-            option2: "",
-            position: null,
-            option1: "Medium"
-        }
-        ],
-        options: null,
-        title: "Vision-oriented exuding adapter"
+    "product": {
+        "updated_at": "2010-05-14T02:02:42Z",
+        "title": "Vision-oriented exuding adapter",
+        "body_html": "<p>So this is a product.</p>\n<p>The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the <a href=\"/admin/products\">Products Tab</a> of the administration menu.</p>\n<p>Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.</p>\n<p>First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the <a href=\"/admin/collections\">Collections Tab</a> of the administration menu you can begin creating collections and adding products to them.</p>\n<p>Second you&#8217;ll need to create a link from your shop&#8217;s navigation menu to your Collections. You can do this by going to the <a href=\"/admin/links\">Navigations Tab</a> of the administration menu and clicking on &#8220;Add a link&#8221;.</p>\n<p>Good luck with your shop!</p>",
+        "vendor": "Shopify",
+        "product_type": "Shirts",
+        "images": [],
+        "tags": "Demo, T-Shirt",
+        "variants": [{
+            "updated_at": "2010-05-14T02:02:42Z",
+            "product_id": "11968542",
+            "taxable": null,
+            "title": "Medium",
+            "fulfillment_service": null,
+            "price": "19.00",
+            "inventory_management": null,
+            "inventory_policy": null,
+            "requires_shipping": null,
+            "grams": null,
+            "position": null,
+            "option3": "",
+            "option2": "",
+            "option1": "Medium",
+            "id": "30426592",
+            "inventory_quantity": 5,
+            "created_at": "2010-05-14T02:02:42Z",
+            "compare_at_price": null,
+            "sku": null
+        }],
+        "options": null,
+        "id": "11968542",
+        "template_suffix": null,
+        "handle": null,
+        "created_at": "2010-05-14T02:02:42Z",
+        "published_at": null
     }
 }
 

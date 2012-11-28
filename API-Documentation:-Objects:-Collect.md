@@ -79,3 +79,92 @@ Support for these fields may vary among the different platforms we support.
   <td>Returns all fields by default.</td>
 </tr>
 </tbody></table>
+
+***
+
+# Available API Interactions
+
+## Get all collects
+
+Request
+
+<pre>GET {base_url}/collects.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+    "collects": [{
+        "product_id": "11969262",
+        "updated_at": null,
+        "featured": null,
+        "sort_value": null,
+        "position": null,
+        "id": "1602302",
+        "collection_id": "1602302",
+        "created_at": null
+    }, {
+        "product_id": "11969252",
+        "updated_at": null,
+        "featured": null,
+        "sort_value": null,
+        "position": null,
+        "id": "1602302",
+        "collection_id": "1602302",
+        "created_at": null
+    }, {
+        "product_id": "11968932",
+        "updated_at": null,
+        "featured": null,
+        "sort_value": null,
+        "position": null,
+        "id": "1602302",
+        "collection_id": "1602302",
+        "created_at": null
+    }, {
+        "product_id": "11968602",
+        "updated_at": null,
+        "featured": null,
+        "sort_value": null,
+        "position": null,
+        "id": "1602302",
+        "collection_id": "1602302",
+        "created_at": null
+    }, {
+        "product_id": "11968642",
+        "updated_at": null,
+        "featured": null,
+        "sort_value": null,
+        "position": null,
+        "id": "1602302",
+        "collection_id": "1602302",
+        "created_at": null
+    }]
+}
+
+</pre>
+
+## Count collects
+
+Request
+
+<pre>GET {base_url}/collects/count.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+{
+  "count": 5
+}
+
+</pre>

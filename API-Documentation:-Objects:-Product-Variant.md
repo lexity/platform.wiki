@@ -162,29 +162,27 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-    variants: [
-        {
-        taxable: null,
-        product_id: "11968542",
-        id: "30426592",
-        fulfillment_service: null,
-        inventory_quantity: 5,
-        price: "19.00",
-        grams: null,
-        updated_at: "2010-05-14T02:02:42Z",
-        sku: null,
-        inventory_policy: null,
-        compare_at_price: null,
-        created_at: "2010-05-14T02:02:42Z",
-        requires_shipping: null,
-        inventory_management: null,
-        option1: "Medium",
-        position: null,
-        option2: "",
-        option3: "",
-        title: "Medium"
-    }
-    ]
+    "variants": [{
+        "taxable": null,
+        "product_id": "11968542",
+        "id": "30426592",
+        "fulfillment_service": null,
+        "inventory_quantity": 5,
+        "price": "19.00",
+        "grams": null,
+        "updated_at": "2010-05-14T02:02:42Z",
+        "sku": null,
+        "inventory_policy": null,
+        "compare_at_price": null,
+        "created_at": "2010-05-14T02:02:42Z",
+        "requires_shipping": null,
+        "inventory_management": null,
+        "option1": "Medium",
+        "position": null,
+        "option2": "",
+        "option3": "",
+        "title": "Medium"
+    }]
 }
 
 </pre>
@@ -204,29 +202,28 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-    variant: {
-        taxable: null,
-        product_id: "11968542",
-        id: "30426592",
-        fulfillment_service: null,
-        inventory_quantity: 5,
-        price: "19.00",
-        grams: null,
-        updated_at: "2010-05-14T02:02:42Z",
-        sku: null,
-        inventory_policy: null,
-        compare_at_price: null,
-        created_at: "2010-05-14T02:02:42Z",
-        requires_shipping: null,
-        inventory_management: null,
-        option1: "Medium",
-        position: null,
-        option2: "",
-        option3: "",
-        title: "Medium"
+    "variant": {
+        "taxable": null,
+        "product_id": "11968542",
+        "updated_at": "2010-05-14T02:02:42Z",
+        "fulfillment_service": null,
+        "title": "Medium",
+        "price": "19.00",
+        "inventory_management": null,
+        "inventory_policy": null,
+        "requires_shipping": null,
+        "position": null,
+        "grams": null,
+        "option1": "Medium",
+        "option2": "",
+        "option3": "",
+        "inventory_quantity": 5,
+        "id": "30426592",
+        "sku": null,
+        "compare_at_price": null,
+        "created_at": "2010-05-14T02:02:42Z"
     }
 }
-
 
 </pre>
 
@@ -234,7 +231,7 @@ Example response
 
 Request
 
-<pre>GET {base_url}/variants/count.json</pre>
+<pre>GET {base_url}/products/{product_id}/variants/count.json</pre>
 
 Request data
 
