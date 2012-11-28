@@ -33,8 +33,8 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 </tr>
 <tr>
   <td><code>id</code></td>
-  <td>A string holding the platform-specific collect id.</td>
-  <td></td>
+  <td>Always <code>null</code>.</td>
+  <td>Not yet supported.</td>
 </tr>
 <tr>
   <td><code>position</code></td>
