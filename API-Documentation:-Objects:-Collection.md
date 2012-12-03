@@ -56,6 +56,11 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
   <td>The date the collection was last updated.</td>
   <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
+<tr>
+  <td><code>image</code></td>
+  <td> Always <code>null</code>.</td>
+  <td> Not yet supported. </td>
+</tr>
 </tbody></table>
 
 Support for these fields may vary among the different platforms we support.

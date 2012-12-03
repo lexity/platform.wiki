@@ -21,11 +21,15 @@ A script tag object revolves around the two main attributes `src` and `event`:
 
 * `event` &mdash; The DOM event that, when fired, triggers loading of a Script Tag with a `src` attribute set. The only allowable value at this point is `onload` (i.e. when the page is loaded).
 
-_A note on the `src` attribute:_  
+_A note on the `src` attribute:_
 
 We highly recommend that your script be available both to http and https requests at the same URL. If this is the case, then you can set the script source to the protocol-agnostic form that looks like `//my_cdn.com/my_script.js`.
 
 When Lexity includes your script while a customer is browsing a site via http, it will not include any  Javascript files hosted on https servers (and vice-versa) for security reasons.
+
+You should not use `document.write()` in your scripts - this function will be ignored by many browsers when it is called from an asynchronously loaded script.
+
+You should not listen for the page load in your scripts - we already refrain from running your script until the page load event has fired, so code listening for onload will never be run.
 
 If the store uninstalls your app, all of the script tags which have been added to the store via your app will be removed.
 
@@ -45,7 +49,7 @@ If the store uninstalls your app, all of the script tags which have been added t
 </tr>
 <tr>
   <td><code>event</code></td>
-  <td>The unique id for this script tag.</td>
+  <td>The trigger for this script tag to be loaded.</td>
   <td>Only <code>onload</code> is supported right now.</td>
 </tr>
 <tr>
