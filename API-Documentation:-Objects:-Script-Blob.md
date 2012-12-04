@@ -17,6 +17,8 @@ A **Script Blob** is a Javascript snippet that you can load into the pages of a 
 
 A script blob has one main attribute, `content` &mdash; The content of the script source to be loaded on the store's website. The `content` will be included inside a `<script>` element on the merchant's page. It is restricted to 1024 characters; if you need more space, you should use the [Script Tag](http://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Tag) object to load an externally-hosted script.
 
+You should not use the `document.write()` function or add an `onload` listener in your script blobs, for the reasons given in the [Script Tag Documentation](http://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Script-Tag).
+
 If the store uninstalls your app, all of the script blobs which have been added to the store via your app will be removed.
 
 ### Object Attributes
@@ -214,4 +216,5 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {}
+
 </pre>
