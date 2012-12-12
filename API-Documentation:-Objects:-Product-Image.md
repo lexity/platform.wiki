@@ -30,8 +30,8 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 </tr>
 <tr>
   <td><code>position</code></td>
-  <td>TODO</td>
-  <td></td>
+  <td>If supported, the priority of this image in a product slideshow or gallery.</td>
+  <td>As a rough heuristic, a lower image position value may indicate a more important or central image for a product.  However, the meaning of this field may vary widely between the platforms we support.</td>
 </tr>
 <tr>
   <td><code>product_id</code></td>
