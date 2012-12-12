@@ -58,10 +58,10 @@ Webhooks can be created, viewed, updated and deleted through a REST API similar 
 
 When the requested event occurs, a POST request is sent to the url given in the webhook. The body of this request is specific to the topic of the webhook; `{}` for `app/uninstalled`.  The request also has several special headers set:
 
-`x-lexity-topic`: The topic of the webhook.
-`x-lexity-store-id`: The lexity store id of the store with your app installed for which this webhook is being fired.
-`x-lexity-timestamp`: The timestamp in microseconds of when the event occurred.  (*Not* of when the webhook was sent).
-`x-lexity-hmac`: A base-64 encoded string for verification of the message.
+`x-lexity-topic`: The topic of the webhook.<br></br>
+`x-lexity-store-id`: The lexity store id of the store with your app installed for which this webhook is being fired.<br></br>
+`x-lexity-timestamp`: The timestamp in microseconds of when the event occurred.  (*Not* of when the webhook was sent).<br></br>
+`x-lexity-hmac`: A base-64 encoded string for verification of the message.<br></br>
 
 Note that webhooks will be sent soon after the event occurs, but not immediately, and so the timestamp may be a few minutes old already when you receive it.
 
