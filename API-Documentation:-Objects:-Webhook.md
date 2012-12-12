@@ -142,8 +142,6 @@ Example response
         "topic": "app/uninstsalled"
     }]
 }
-
-
 </pre>
 
 ## Create a new webhook
@@ -155,7 +153,6 @@ Request
 Request data
 
 <pre>
-
 {
     "webhook": {
         "format": "json",
@@ -163,7 +160,6 @@ Request data
         "event": "app/uninstalled"
     }
 }
-
 </pre>
 
 Example response
@@ -180,7 +176,6 @@ Example response
         "topic": "app/uninstalled"
     }
 }
-
 </pre>
 
 ## Count webhooks
@@ -232,7 +227,6 @@ Example response
         "topic": "app/uninstalled"
     }
 }
-
 </pre>
 
 ## Delete a webhook
@@ -250,5 +244,4 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {}
-
 </pre>
