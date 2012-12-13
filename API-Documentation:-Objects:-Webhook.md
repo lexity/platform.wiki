@@ -140,14 +140,14 @@ Example response
         "updated_at": "2012-12-08T02:14:56Z",
         "id": 56,
         "format": "json",
-        "address": "//example.com/uninstalled",
+        "address": "http://example.com/uninstalled",
         "topic": "app/uninstalled"
     }, {
         "created_at": "2012-12-09T01:09:12Z",
         "updated_at": "2012-12-10T03:54:33Z",
         "id": 57,
         "format": "json",
-        "address": "//other.example.com/uninstalled",
+        "address": "http://other.example.com/uninstalled",
         "topic": "app/uninstsalled"
     }]
 }
@@ -165,7 +165,7 @@ Request data
 {
     "webhook": {
         "format": "json",
-        "src": "//yetanother.example.com/uninstalled",
+        "src": "http://yetanother.example.com/uninstalled",
         "event": "app/uninstalled"
     }
 }
@@ -181,7 +181,7 @@ Example response
         "updated_at": "2012-12-12T20:02:39Z",
         "id": 58,
         "format": "json",
-        "address": "//yetanother.example.com/uninstalled",
+        "address": "http://yetanother.example.com/uninstalled",
         "topic": "app/uninstalled"
     }
 }
@@ -217,7 +217,7 @@ Request data
 <pre>
 {
   "webhook": {
-    "src": "//yet.another.example.com/uninstalled"
+    "src": "http://yet.another.example.com/uninstalled"
   }
 }
 </pre>
@@ -232,7 +232,7 @@ Example response
         "updated_at": "2012-12-12T20:02:39Z",
         "id": 58,
         "format": "json",
-        "address": "//other.example.com/uninstalled",
+        "address": "http://other.example.com/uninstalled",
         "topic": "app/uninstalled"
     }
 }
