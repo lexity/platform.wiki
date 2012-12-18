@@ -43,7 +43,7 @@ Each store platform has its own strengths and limitations, which we have codifie
   <tr>
     <td><code>read_products</code></td>
     <td>The ability to read data (product URLs, descriptions, inventory, etc.) about products from the store’s product catalog</td>
-    <td><i>coming soon</i></td>
+    <td />
   </tr>
   <tr>
     <td><code>write_products</code></td>
