@@ -296,6 +296,7 @@ Go to the following pages for specific documentation for the different Objects y
 * [Objects: Product Image](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Product-Image)
 * [Objects: Collection](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Collection)
 * [Objects: Collect](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Collect)
+* [Objects: Webhook](https://github.com/lexity/platform/wiki/API-Documentation:-Objects:-Webhook)
 
 APIs for more Objects are coming soon.
 
