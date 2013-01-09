@@ -169,8 +169,8 @@ When Lexity redirects a merchant to your application, it will include query para
 With your **_api key_**, **_api secret_** and the provided **_signature_**, you should use the following procedure to validate the authenticity of the incoming request:
 
 1. Collect all URL query parameters (not including the signature) and URL-decode them.
-2. For each parameter and value, construct the string "_parameter_=_value_".
-3. Construct a new string called `sorted_params` by sorting these "_parameter_=_value_" strings and concatenating them together (with no delimiter).
+2. For each parameter and value, construct the string "<i>parameter</i>=<i>value</i>".
+3. Construct a new string called `sorted_params` by sorting these "<i>parameter</i>=<i>value</i>" strings and concatenating them together (with no delimiter).
 4. Your calculated signature is the hex digest of the md5 hash of the string with your `sorted_params` appended to the end of your `app_secret`.
 5. Ensure that the provided signature in the query string equals the calculated signature; if so, this request is legitimately coming from Lexity.
 
