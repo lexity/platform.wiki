@@ -163,7 +163,7 @@ Request data
 {
     "webhook": {
         "format": "json",
-        "src": "http://yetanother.example.com/uninstalled",
+        "address": "http://yetanother.example.com/uninstalled",
         "event": "app/uninstalled"
     }
 }
@@ -215,7 +215,7 @@ Request data
 <pre>
 {
   "webhook": {
-    "src": "http://yet.another.example.com/uninstalled"
+    "address": "http://yet.another.example.com/uninstalled"
   }
 }
 </pre>
