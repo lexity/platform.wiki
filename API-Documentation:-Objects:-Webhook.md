@@ -42,12 +42,12 @@ Webhooks can be created, viewed, updated and deleted through a REST API similar 
 </tr>
 <tr>
   <td><code>created_at</code></td>
-  <td>The date that the image was created.</td>
+  <td>The date that the webhook was created.</td>
   <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
 <tr>
   <td><code>updated_at</code></td>
-  <td>The date the image was last updated.</td>
+  <td>The date the webhook was last updated.</td>
   <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 </tr>
 </tbody></table>
@@ -76,7 +76,7 @@ For example, the following Ruby code (using the OpenSSL and Base64 libraries) wi
     sorted_headers = headers.except("x-lexity-hmac").select{|k,v| k.start_with?("x-lexity")}.collect{|k,v| "#{k}=#{v}"}.sort.join
     hmac = Base64.encode64(OpenSSL::HMAC.digest(digest, app.app_secret, sorted_headers + body)).strip
 
-To verify that the webhook actually came from Lexity, simply calculate the message authentication code as above and check that the `hmac` value you calculate is actually equal to the value of the `x-lexity-hmac` header.
+To verify that the webhook actually came from Lexity, simply calculate the message authentication code as above and check that the `hmac` value you calculate is equal to the value of the `x-lexity-hmac` header.
 
 ### Query Parameters Available for this Object:
 
