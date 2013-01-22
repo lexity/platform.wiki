@@ -164,7 +164,7 @@ Request data
     "webhook": {
         "format": "json",
         "address": "http://yetanother.example.com/uninstalled",
-        "event": "app/uninstalled"
+        "topic": "app/uninstalled"
     }
 }
 </pre>
