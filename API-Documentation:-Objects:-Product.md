@@ -10,7 +10,7 @@
 
 ### Object Description
 
-A **Product** is an item for sale by the merchant.  It is not by itself purcaseable - only **Product Variants** can be bought.  For example, a t-shirt might be a product, with variants for each color and size, and the customer must choose a variant to buy.
+A **Product** is an item for sale by the merchant.  Products cannot be purchased - only **Product Variants** can be bought.  For example, an apparel seller has products for each t-shirt style. For a given t-shirt style, each size is its own product variant; the customer buys a particular size (variant) of a particular t-shirt (product).
 
 The Lexity implementation of this API is intended to be familiar to Shopify developers, and so the fields that a product may contain are the same as those currently offered by Shopify.  Because we do not store all of the data that Shopify does, some of these fields may be null.  The provided fields are:
 
