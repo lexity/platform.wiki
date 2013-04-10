@@ -40,7 +40,7 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 </tr>
 <tr>
   <td><code>id</code></td>
-  <td>A string containing the platform-specific unique product id.</td>
+  <td>A string containing the platform-specific unique product variant id.</td>
   <td></td>
 </tr>
 <tr>

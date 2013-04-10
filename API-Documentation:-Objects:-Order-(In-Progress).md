@@ -222,73 +222,73 @@ Support for these fields may vary among the different platforms we support.
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tr>
   <td><code>fulfillment_service</code></td>
-  <td></td>
-  <td></td>
+  <td>Always <code>null</code>.</td>
+  <td>Not yet supported.</td>
 </tr>
 <tr>
   <td><code>fulfillment_status</code></td>
-  <td></td>
-  <td></td>
+  <td>Always <code>null</code>.</td>
+  <td>Not yet supported.</td>
 </tr>
 <tr>
   <td><code>grams</code></td>
-  <td></td>
+  <td>This item's weight in grams.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>id</code></td>
-  <td></td>
+  <td>A string containing the platform-specific unique product variant id.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>price</code></td>
-  <td></td>
+  <td>The price of this item.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>product_id</code></td>
-  <td></td>
+  <td>The platform-specific unique identifier for product this item is a variant of.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>quantity</code></td>
-  <td></td>
+  <td>The number of these items purchased.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>requires_shipping</code></td>
-  <td></td>
-  <td></td>
+  <td>Always <code>null</code>.</td>
+  <td>Not yet supported.</td>
 </tr>
 <tr>
   <td><code>sku</code></td>
-  <td></td>
-  <td></td>
+  <td>The SKU for this item.</td>
+  <td>A string decided upon by the merchant - you cannot count on uniqueness between stores.</td>
 </tr>
 <tr>
   <td><code>title</code></td>
-  <td></td>
+  <td>The name of this item.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>variant_id</code></td>
-  <td></td>
+  <td>A platform-specific unique string identifying this product variant.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>variant_title</code></td>
-  <td></td>
+  <td>The name of this product variant.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>vendor</code></td>
-  <td></td>
+  <td>The manufacturer of the product.</td>
   <td></td>
 </tr>
 <tr>
   <td><code>name</code></td>
-  <td></td>
-  <td></td>
+  <td>Always <code>null</code>.</td>
+  <td>Not yet supported.</td>
 </tr>
 </table>
 
