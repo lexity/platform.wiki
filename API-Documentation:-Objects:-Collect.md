@@ -12,7 +12,7 @@
 
 A **Collect** is a product-collection pair.  It indicates that a certain product is in a collection.  It might be used, for example, to get the date when a product was added to a collection, although this functionality is not supported by Lexity at the moment.
 
-The Lexity implementation of this API is intended to be familiar to Shopify developers, and so the fields that a product may contain are the same as those currently offered by the Shopify API.  Because we do not store all of the data that Shopify does, some of these fields may be null.  The provided fields are:
+The Lexity implementation of this API is intended to be familiar to Shopify developers, and so the fields that a collect may contain are the same as those currently offered by the Shopify API.  Because we do not store all of the data that Shopify does, some of these fields may be null.  The provided fields are:
 
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tbody>
