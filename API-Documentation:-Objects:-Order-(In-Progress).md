@@ -17,6 +17,66 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tbody>
 <tr>
+  <td><code>browser_ip</code></td>
+  <td>The IP address of the customer's browser.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>closed_at</code></td>
+  <td>The date and time when the order was closed, or <code>null</code>.</td>
+  <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
+</tr>
+<tr>
+  <td><code>created_at</code></td>
+  <td>The date and time that the order was created.</td>
+  <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
+</tr>
+<tr>
+  <td><code>currency</code></td>
+  <td>The three letter currency code of the currency used to pay.</td>
+  <td>Format: <a href="http://en.wikipedia.org/wiki/ISO4217">ISO 4217</a></td>
+</tr>
+<tr>
+  <td><code>email</code></td>
+  <td>The customer's email, if provided.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>id</code></td>
+  <td>A string holding the platform-specific unique order id.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>landing_site</code></td>
+  <td>The URL of the first page in the store that the customer visited.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>order_number</code></td>
+  <td>TODO</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>referring_site</code></td>
+  <td>The URL of the site which referred the customer to the store.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>total_line_items_price</code></td>
+  <td>The sum of the prices of the items, usually just the subtotal of the order.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>total_price</code></td>
+  <td>The total price of the order, after tax, shipping, etc.</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>updated_at</code></td>
+  <td>The date and time that the order was last updated.</td>
+  <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
+</tr>
+<tr>
   <td><code>billing_address</code></td>
   <td>Always <code>null</code>.</td>
   <td>Not yet supported.</td>
