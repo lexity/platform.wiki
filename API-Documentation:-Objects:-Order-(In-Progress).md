@@ -215,6 +215,83 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
 
 Support for these fields may vary among the different platforms we support.
 
+## The <code>line_items</code> field:
+
+<code>line_items</code> lists all of the separate product variants that were purchased in this order.  It is an array of objects, each with the following properties:
+
+<table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
+<tr>
+  <td><code>fulfillment_service</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>fulfillment_status</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>grams</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>id</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>price</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>product_id</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>quantity</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>requires_shipping</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>sku</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>title</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>variant_id</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>variant_title</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>vendor</code></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>name</code></td>
+  <td></td>
+  <td></td>
+</tr>
+</table>
+
 ### Query Parameters Available for this Object:
 
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
