@@ -267,7 +267,7 @@ Support for these fields may vary among the different platforms we support.
 </tr>
 <tr>
   <td><code>title</code></td>
-  <td>The name of this item.</td>
+  <td>The name of the product.</td>
   <td></td>
 </tr>
 <tr>
@@ -297,34 +297,14 @@ Support for these fields may vary among the different platforms we support.
 <table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
 <tbody>
 <tr>
-  <td><code>vendor</code></td>
-  <td>Return product(s) with the given <code>vendor</code> (or an empty list).</td>
-  <td>Filters via exact match.</td>
-</tr>
-<tr>
-  <td><code>product_type</code></td>
-  <td>Return product(s) with the given <code>product_type</code> (or an empty list).</td>
-  <td>Filters via exact match.</td>
-</tr>
-<tr>
-  <td><code>category_id</code></td>
-  <td>Return product(s) contained in the category with the given <code>category_id</code> (or an empty list).</td>
-  <td>Filters via exact match.</td>
-</tr>
-<tr>
   <td><code>limit</code></td>
-  <td>Limit of number of prodcuts in the response.</td>
+  <td>Limit of number of orders in the response.</td>
   <td>Defaults to <code>50</code>, maximum allowed value is <code>250</code>.</td>
 </tr>
 <tr>
   <td><code>page</code></td>
   <td>For paginated responses, the page to show.</td>
   <td>Defaults to <code>1</code>.</td>
-</tr>
-<tr>
-  <td><code>since_id</code></td>
-  <td>Only show objects with <code>product_id</code> greater than this value.</td>
-  <td>Works by string comparison, even if the strings hold integers.</td>
 </tr>
 <tr>
   <td><code>created_at_min</code></td>
@@ -357,11 +337,11 @@ Support for these fields may vary among the different platforms we support.
 
 # Available API Interactions
 
-## Get all products
+## Get all orders
 
 Request
 
-<pre>GET {base_url}/products.json</pre>
+<pre>GET {base_url}/orders.json</pre>
 
 Request data
 
@@ -372,176 +352,110 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-    "products": [{
-        "updated_at": "2010-05-14T02:02:42Z",
-        "title": "Vision-oriented exuding adapter",
-        "body_html": "&lt;p&gt;So this is a product.&lt;/p&gt;\n&lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the &lt;a href=\"/admin/products\"&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt;\n&lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.&lt;/p&gt;\n&lt;p&gt;First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the &lt;a href=\"/admin/collections\"&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt;\n&lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=\"/admin/links\"&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt;\n&lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        "vendor": "Shopify",
-        "product_type": "Shirts",
-        "images": [],
-        "tags": "Demo, T-Shirt",
-        "variants": [{
-            "updated_at": "2010-05-14T02:02:42Z",
-            "product_id": "11968542",
-            "taxable": null,
-            "title": "Medium",
-            "fulfillment_service": null,
-            "price": "19.00",
-            "inventory_management": null,
-            "inventory_policy": null,
-            "requires_shipping": null,
-            "grams": null,
-            "position": null,
-            "option3": "",
-            "option2": "",
-            "option1": "Medium",
-            "id": "30426592",
-            "inventory_quantity": 5,
-            "created_at": "2010-05-14T02:02:42Z",
-            "compare_at_price": null,
-            "sku": null
-        }],
-        "options": null,
-        "id": "11968542",
-        "template_suffix": null,
-        "handle": null,
-        "created_at": "2010-05-14T02:02:42Z",
-        "published_at": null
-    }, {
-        "updated_at": "2010-05-14T02:02:41Z",
-        "title": "Optimized client-driven migration",
-        "body_html": "&lt;p&gt;So this is a product.&lt;/p&gt;\n&lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the &lt;a href=\"/admin/products\"&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt;\n&lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.&lt;/p&gt;\n&lt;p&gt;First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the &lt;a href=\"/admin/collections\"&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt;\n&lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=\"/admin/links\"&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt;\n&lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        "vendor": "Shopify",
-        "product_type": "Shirts",
-        "images": [],
-        "tags": "Demo, T-Shirt",
-        "variants": [{
-            "updated_at": "2010-05-14T02:02:41Z",
-            "product_id": "11968552",
-            "taxable": null,
-            "title": "Medium",
-            "fulfillment_service": null,
-            "price": "19.00",
-            "inventory_management": null,
-            "inventory_policy": null,
-            "requires_shipping": null,
-            "grams": null,
-            "position": null,
-            "option3": "",
-            "option2": "",
-            "option1": "Medium",
-            "id": "30426602",
-            "inventory_quantity": 5,
-            "created_at": "2010-05-14T02:02:41Z",
-            "compare_at_price": null,
-            "sku": null
-        }],
-        "options": null,
-        "id": "11968552",
-        "template_suffix": null,
-        "handle": null,
-        "created_at": "2010-05-14T02:02:41Z",
-        "published_at": null
-    }, {
-        "updated_at": "2010-05-14T02:02:42Z",
-        "title": "Vision-oriented tertiary monitoring",
-        "body_html": "&lt;p&gt;So this is a product.&lt;/p&gt;\n&lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the &lt;a href=\"/admin/products\"&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt;\n&lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.&lt;/p&gt;\n&lt;p&gt;First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the &lt;a href=\"/admin/collections\"&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt;\n&lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=\"/admin/links\"&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt;\n&lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        "vendor": "Shopify",
-        "product_type": "Shirts",
-        "images": [],
-        "tags": "Demo, T-Shirt",
-        "variants": [{
-            "updated_at": "2010-05-14T02:02:42Z",
-            "product_id": "11968562",
-            "taxable": null,
-            "title": "Medium",
-            "fulfillment_service": null,
-            "price": "19.00",
-            "inventory_management": null,
-            "inventory_policy": null,
-            "requires_shipping": null,
-            "grams": null,
-            "position": null,
-            "option3": "",
-            "option2": "",
-            "option1": "Medium",
-            "id": "30426612",
-            "inventory_quantity": 5,
-            "created_at": "2010-05-14T02:02:42Z",
-            "compare_at_price": null,
-            "sku": null
-        }],
-        "options": null,
-        "id": "11968562",
-        "template_suffix": null,
-        "handle": null,
-        "created_at": "2010-05-14T02:02:42Z",
-        "published_at": null
-    }]
-}
-
-</pre>
-
-## Get a product by id
-
-Request
-
-<pre>GET {base_url}/products/{product_id}.json</pre>
-
-Request data
-
-<pre>(empty)</pre>
-
-Example response
-
-<pre>HTTP/1.1 200 OK
-
-{
-    "product": {
-        "updated_at": "2010-05-14T02:02:42Z",
-        "title": "Vision-oriented exuding adapter",
-        "body_html": "&lt;p&gt;So this is a product.&lt;/p&gt;\n&lt;p&gt;The text you see here is a Product Description. Every product has a price, a weight, a picture and a description.  To edit the description of this product or to create a new product you can go to the &lt;a href=\"/admin/products\"&gt;Products Tab&lt;/a&gt; of the administration menu.&lt;/p&gt;\n&lt;p&gt;Once you have mastered the creation and editing of products you will want your products to show up on your Shopify site.  There is a two step process to do this.&lt;/p&gt;\n&lt;p&gt;First you need to add your products to a Collection.  A Collection is an easy way to group products together. If you go to the &lt;a href=\"/admin/collections\"&gt;Collections Tab&lt;/a&gt; of the administration menu you can begin creating collections and adding products to them.&lt;/p&gt;\n&lt;p&gt;Second you&amp;#8217;ll need to create a link from your shop&amp;#8217;s navigation menu to your Collections. You can do this by going to the &lt;a href=\"/admin/links\"&gt;Navigations Tab&lt;/a&gt; of the administration menu and clicking on &amp;#8220;Add a link&amp;#8221;.&lt;/p&gt;\n&lt;p&gt;Good luck with your shop!&lt;/p&gt;",
-        "vendor": "Shopify",
-        "product_type": "Shirts",
-        "images": [],
-        "tags": "Demo, T-Shirt",
-        "variants": [{
-            "updated_at": "2010-05-14T02:02:42Z",
-            "product_id": "11968542",
-            "taxable": null,
-            "title": "Medium",
-            "fulfillment_service": null,
-            "price": "19.00",
-            "inventory_management": null,
-            "inventory_policy": null,
-            "requires_shipping": null,
-            "grams": null,
-            "position": null,
-            "option3": "",
-            "option2": "",
-            "option1": "Medium",
-            "id": "30426592",
-            "inventory_quantity": 5,
-            "created_at": "2010-05-14T02:02:42Z",
-            "compare_at_price": null,
-            "sku": null
-        }],
-        "options": null,
-        "id": "11968542",
-        "template_suffix": null,
-        "handle": null,
-        "created_at": "2010-05-14T02:02:42Z",
-        "published_at": null
+  orders: [
+    {
+      gateway: null,
+      fulfillment_status: null,
+      cancelled_at: null,
+      created_at: "2013-04-08T18:54:36Z",
+      note_attributes: null,
+      tax_lines: null,
+      billing_address: null,
+      total_discounts: null,
+      cart_token: null,
+      total_price: "42.51",
+      financial_status: null,
+      cancel_reason: null,
+      total_weight: null,
+      landing_site: "http://www.example.com?source=abc",
+      name: null,
+      id: "913564272",
+      customer: null,
+      browser_ip: "0.0.0.0",
+      subtotal_price: null,
+      order_number: "1042",
+      shipping_address: null,
+      token: null,
+      total_line_items_price: "38.0",
+      discount_codes: null,
+      note: null,
+      line_items: [
+        {
+          fulfillment_status: null,
+          grams: "200",
+          sku: "ALSKNIVUHOEWNN",
+          id: "380580514",
+          name: null,
+          requires_shipping: null,
+          fulfillment_service: null,
+          variant_title: "Medium",
+          variant_id: "30426592",
+          quantity: 1,
+          title: "Vision-oriented exuding adapter",
+          vendor: "Apple",
+          price: "199.0",
+          product_id: 4
+        },
+        {
+          fulfillment_status: null,
+          grams: "200",
+          sku: "IPOD2008RED",
+          id: "518995019",
+          name: null,
+          requires_shipping: null,
+          fulfillment_service: null,
+          variant_title: "iPod nano - Red",
+          variant_id: "49148385",
+          quantity: 1,
+          title: "iPod nano - Red",
+          vendor: "Apple",
+          price: "199.0",
+          product_id: 4
+        }
+      ],
+      email: "bob.norman@hostmail.com",
+      shipping_lines: null,
+      payment_details: null,
+      taxes_included: null,
+      processing_method: null,
+      fulfillments: null,
+      number: null,
+      currency: "USD",
+      closed_at: null,
+      total_tax: null,
+      buyer_accepts_marketing: null,
+      referring_site: "http://www.otherexample.com",
+      updated_at: "2013-04-08T18:54:36Z"
     }
+  ]
 }
+
 
 </pre>
 
-## Count products
+## Get an order by id
 
 Request
 
-<pre>GET {base_url}/products/count.json</pre>
+<pre>GET {base_url}/orders/{order_id}.json</pre>
+
+Request data
+
+<pre>(empty)</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+
+
+
+</pre>
+
+## Count orders
+
+Request
+
+<pre>GET {base_url}/orders/count.json</pre>
 
 Request data
 
@@ -552,7 +466,7 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-  "count": 100
+  "count": 1
 }
 
 </pre>
