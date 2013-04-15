@@ -447,7 +447,81 @@ Example response
 
 <pre>HTTP/1.1 200 OK
 
-
+{
+  "order": {
+    "cart_token": null,
+    "token": null,
+    "landing_site": "http://www.example.com?source=abc",
+    "customer": null,
+    "closed_at": null,
+    "processing_method": null,
+    "updated_at": "2013-04-08T18:54:36Z",
+    "tax_lines": null,
+    "currency": "USD",
+    "total_tax": null,
+    "shipping_lines": null,
+    "total_line_items_price": "398.0",
+    "created_at": "2013-04-08T18:54:36Z",
+    "fulfillment_status": null,
+    "cancelled_at": null,
+    "browser_ip": "0.0.0.0",
+    "total_price": "409.94",
+    "financial_status": null,
+    "number": null,
+    "buyer_accepts_marketing": null,
+    "shipping_address": null,
+    "referring_site": "http://www.otherexample.com",
+    "gateway": null,
+    "fulfillments": null,
+    "total_weight": null,
+    "note_attributes": null,
+    "id": "450789469",
+    "order_number": "1",
+    "cancel_reason": null,
+    "discount_codes": null,
+    "payment_details": null,
+    "taxes_included": null,
+    "email": "bob.norman@hostmail.com",
+    "line_items": [
+      {
+        "title": "IPod Nano - 8GB",
+        "quantity": 1,
+        "grams": "200",
+        "product_id": 4,
+        "fulfillment_service": null,
+        "fulfillment_status": null,
+        "variant_title": "Green",
+        "vendor": "Apple",
+        "id": "466157049",
+        "variant_id": "39072856",
+        "price": "199.0",
+        "name": null,
+        "sku": "IPOD2008GREEN",
+        "requires_shipping": null
+      }, {
+        "title": "IPod Nano - 8GB",
+        "quantity": 1,
+        "grams": "200",
+        "product_id": 4,
+        "fulfillment_service": null,
+        "fulfillment_status": null,
+        "variant_title": "Red",
+        "vendor": "Apple",
+        "id": "518995019",
+        "variant_id": "49148385",
+        "price": "199.0",
+        "name": null,
+        "sku": "IPOD2008RED",
+        "requires_shipping": null
+      }
+    ],
+    "billing_address": null,
+    "note": null,
+    "subtotal_price": null,
+    "name": null,
+    "total_discounts": null
+  }
+}
 
 </pre>
 
