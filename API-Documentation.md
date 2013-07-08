@@ -250,7 +250,7 @@ _Every request is always bound to a Store. If you want information about that st
 
 * The `{request specifier}` is either `count`, indicating that you want to count the number of objects satisfying some conditions, or `{object_id}`, indicating that you want to act on an object with a given id.
 
-* Because we only support the JSON format at this point, `format` will be `json`.
+* Because we only support the JSON format at this point, `format` will be `json`.  In particular, for `POST`  and `PUT` requests you will have to set the `Content-Type` header to be `application/json` in order for the server to interpret your data correctly.
 
 * The `{conditions}` are only used in `GET` requests, to filter the object(s) according to some parameters. Each object defines a set of allowable conditions and is in the object-specific documentation under the section "Query Parameters Available for this Object".
 
