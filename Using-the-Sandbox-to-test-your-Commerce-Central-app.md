@@ -20,4 +20,6 @@ All of available endpoints are detailed further in the documentation.  Currently
 
 Getting products data is as simple as hitting the products.json URL shown above.  Each testing store is set up with the same set of fake data to test with.
 
-To get your javascript code onto a store webpage with the Commerce Central API, 
+To get your javascript code onto a store webpage with the Commerce Central API, you need to add it to the store by hitting the `script_tag` endpoint:
+
+    curl -X POST -H 'content-type: application/json' -d '{"script_tag": {"src": "[endpoint url]", "event": "onload"}}' '[app token]:[connection password]@sandbox-api.lexity.com/api/v1/store/[store id]/script_tags.json'
