@@ -28,4 +28,6 @@ Then, when a customer visits a page on that store, the following script tag will
 
     <script src="[endpoint url]"></script>
 
-This allows you to add arbitrary javascript to the page, without requiring the store owner to edit their html.  However, we can't install your app on a store while it is still a testing app, so for testing purposes you will have to add a little bit of javascript to whatever webpage you are using to test.  That code is at the bottom of the "Test your app" section and can be copied verbatim to the head of each page.
+This allows you to add arbitrary javascript to the page, without requiring the store owner to edit their html.    When your app is live this will happen automatically as the lexity script tag on the page pulls in your code.
+
+However, this process is a little more complicated for testing apps.  Your "store page" might be a full-fledged online store on yahoo stores, or it might just be a simple static html page running off of localhost.  To connect your test environment to the Commerce Central servers you will have to add a little bit of javascript to the head of each page you want to test with.  That code is at the bottom of the "Test your app" section, labeled "Instrumentation code".  It should be copied into the html of each page of your test site, just above the closing `</head>` tag.
