@@ -9,3 +9,15 @@ The `store id` is a short string that is used in API calls to identify which sto
 Commerce Central API calls provide a simple REST interface for data about a store.  They use HTTP basic auth, with your `app token` as the username and the `connection password` as the password.  Each call builds on a base URL, which looks like this:
 
     [app token]:[connection password]@sandbox-api.lexity.com/api/v1/store/[store id]
+
+Then you append a further path to the URL to access store resources, like so:
+
+    [app token]:[connection password]@sandbox-api.lexity.com/api/v1/store/[store id].json
+    [app token]:[connection password]@sandbox-api.lexity.com/api/v1/store/[store id]/script_tags.json
+    [app token]:[connection password]@sandbox-api.lexity.com/api/v1/store/[store id]/products.json
+
+All of available endpoints are detailed further in the documentation.  Currently, only the json version of the API is available.  The testing accounts section has a link to test the API in your browser and a sample CURL command to test the API from the command line.
+
+Getting products data is as simple as hitting the products.json URL shown above.  Each testing store is set up with the same set of fake data to test with.
+
+To get your javascript code onto a store webpage with the Commerce Central API, 
