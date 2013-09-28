@@ -23,3 +23,9 @@ Getting products data is as simple as hitting the products.json URL shown above.
 To get your javascript code onto a store webpage with the Commerce Central API, you need to add it to the store by hitting the `script_tag` endpoint:
 
     curl -X POST -H 'content-type: application/json' -d '{"script_tag": {"src": "[endpoint url]", "event": "onload"}}' '[app token]:[connection password]@sandbox-api.lexity.com/api/v1/store/[store id]/script_tags.json'
+
+Then, when a customer visits a page on that store, the following script tag will be added to the page:
+
+    <script src="[endpoint url]"></script>
+
+This allows you to add arbitrary javascript to the page, without requiring the store owner to edit their html.  However, we can't install your app on a store while it is still a testing app, so for testing purposes you will have to add a little bit of javascript to whatever webpage you are using to test.  That code is at the bottom of the "Test your app" section and can be copied verbatim to the head of each page.
