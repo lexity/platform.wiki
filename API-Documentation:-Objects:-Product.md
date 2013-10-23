@@ -27,6 +27,11 @@ The Lexity implementation of this API is intended to be familiar to Shopify deve
   <td>Format: <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></td>
 <tr>
 <tr>
+  <td><code>url</code></td>
+  <td>The url for the product page.</td>
+  <td>Not guaranteed to be the canonical URL, for stores with many paths for the same product.</td>
+<tr>
+<tr>
   <td><code>handle</code></td>
   <td>Always <code>null</code>.</td>
   <td>Not yet supported.</td>
