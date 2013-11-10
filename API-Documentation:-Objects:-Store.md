@@ -31,7 +31,7 @@
   <td></td>
 </tr>
 <tr>
-  <td><code>store_owner</code></td>
+  <td><code>owner_name</code></td>
   <td>Name of store owner</td>
   <td></td>
 </tr>
@@ -71,7 +71,7 @@ Example response
     "store_url": "http://examplestore.com",
     "email": "contact@examplestore.com",
     "name": "Example Store",
-    "store_owner": "John Smith",
+    "owner_name": "John Smith",
   }
 }
 </pre>
