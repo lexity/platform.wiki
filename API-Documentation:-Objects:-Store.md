@@ -66,7 +66,7 @@ Example response
 <pre>HTTP/1.1 200 OK
 
 {
-  "shop": {
+  "store": {
     "id": "a123b456",
     "store_url": "http://examplestore.com",
     "email": "contact@examplestore.com",
