@@ -187,9 +187,9 @@ In Ruby, use the following code to calculate the signature
     end
     
     def valid_signature?(query_params)
-      provided signature = query_params.delete("signature")
-      query_params.each{|k,v| query_parameters[CGI.unescape(k)] = CGI.unescape(v)}
-      calculated_signature == signature("sample_app_secret", query_params)
+      provided_signature = query_params.delete("signature")
+      query_params.each{|k,v| query_params[CGI.unescape(k)] = CGI.unescape(v)}
+      provided_signature == signature("sample_app_secret", query_params)
     end
     
     # Assume that the query parameters arrive in a hash (while still url-encoded), like:
