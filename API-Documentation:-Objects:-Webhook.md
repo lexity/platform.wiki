@@ -76,7 +76,7 @@ For example, the following Ruby code (using the OpenSSL and Base64 libraries) wi
     sorted_headers = headers.except("x-lexity-hmac").select{|k,v| k.start_with?("x-lexity")}.collect{|k,v| "#{k}=#{v}"}.sort.join
     hmac = Base64.encode64(OpenSSL::HMAC.digest(digest, app.app_secret, sorted_headers + body)).strip
 
-To verify that the webhook actually came from Lexity, simply calculate the message authentication code as above and check that the `hmac` value you calculate is equal to the value of the `x-lexity-hmac` header.
+To verify that the webhook actually came from Lexity, simply calculate the message authentication code as above and check that the `hmac` value you calculate is equal to the value of the `x-lexity-hmac` header.  Note that the `sort` in this code is the ruby builtin sort, so in particular it sorts capital letters before all lowercase letters (by their ASCII value).
 
 ### Query Parameters Available for this Object:
 
