@@ -88,27 +88,13 @@ As an app-developer, you need to decide which capabilities your app needs in ord
 
 # Getting Access
 
-The Lexity API is currently in private beta. If you are interested in joining the Lexity API Beta, please fill out [this form](http://j.mp/MNWkIE). We will get back to you as soon as possible.
-
-We will also need the following information from you in order to list your application on the Lexity App Gallery:
-
-* Your application's name
-* Company name
-* Company contact
-* Customer support email address
-* Customer support phone number
-* A short description of what your application does (under 140 characters)
-* A long description of what your application does
-* A 60x60 png icon for your application
-* The application’s `welcome_url`: URL of a "welcome" page to which a merchant gets redirected after they install the application on Lexity
-* The application’s `home_url`: URL a "home" page from which the merchant can use your application after they have installed it
-* The capabilities requested by your application
+Simply sign up for a developer account at the [Commerce Central Developer Portal](http://commercecentral.lexity.com), and you'll have full access to our sandbox and APIs.  From there, you're only a couple clicks away from creating a test application!
 
 ***
 
 # Getting Started with Lexity
 
-Lexity will provide you with an api key and an api secret which you will use to communicate with the Lexity API. **The api secret is known only to you and to Lexity. Don’t share this secret; if someone gets a hold of your API secret, they can access and modify information about stores who have trusted you with their data.**
+Once you create an app on the [Developer Portal](http://commercecentral.lexity.com), you'll be provided with an API secret and token which you will use to communicate with the Lexity API. **The api secret is known only to you and to Lexity. Don’t share this secret; if someone gets a hold of your API secret, they can access and modify information about stores who have trusted you with their data.**
 
 For illustration in this section, we will explain how the sample application **_Sample App_** uses the Lexity API with **_api key_** `sample_app_key`, **_api secret_** `sample_app_secret` and **_welcome url_** `http://sample-app.com/welcome`.
 
