@@ -144,7 +144,19 @@ The parameters are used to (a) give your application information about which sto
   <td><code>3f1e8aba4426ff6f5d5bf579a4204e60</code></td>
   <td>A signature used to verify that the request to your application is coming from Lexity</td>
 </tr>
+<tr>
+  <td><code>p</code></td>
+  <td><code>BB</code></td>
+  <td> <b>optiona</b> This is an optional parameter used internally for some platforms.</td>
+</tr>
+<tr>
+  <td><code>id</code></td>
+  <td><code>aaa</code></td>
+  <td> <b>optional</b> This is an optional parameter used internally for some platforms.</td>
+</tr>
 </tbody></table>
+
+**Note: You should be computing the signature for Commerce Central requests using _ALL_ querystring parameters.  New parameters may be added as we expand the functionality of the platform.**
 
 _When URL-encoding and URL-decoding query parameters, Lexity uses Ruby's `CGI` library. Most standard URL encoding and decoding libraries are directly compatible with this._
 
