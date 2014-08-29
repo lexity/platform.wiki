@@ -28,12 +28,17 @@
 <tr>
   <td><code>name</code></td>
   <td>Store's name</td>
-  <td></td>
+  <td><i>(optional)</i></td>
 </tr>
 <tr>
   <td><code>owner_name</code></td>
   <td>Name of store owner</td>
-  <td></td>
+  <td><i>(optional)</i></td>
+</tr>
+<tr>
+  <td><code>phone</code></td>
+  <td>Phone number associated with account</td>
+  <td><i>(optional)</i></td>
 </tr>
 </tbody></table>
 
