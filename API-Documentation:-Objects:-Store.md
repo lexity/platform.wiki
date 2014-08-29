@@ -72,6 +72,7 @@ Example response
     "email": "contact@examplestore.com",
     "name": "Example Store",
     "owner_name": "John Smith",
+    "phone": "1-111-111-1111",
   }
 }
 </pre>
