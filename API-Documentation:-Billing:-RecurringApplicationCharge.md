@@ -1,0 +1,232 @@
+# RecurringApplicationCharge
+
+[Go back](http://github.com/lexity/platform/wiki/API-Documentation) to read introductory information and usage guidelines about the API.
+
+### Description
+
+Charge request to charge the merchant a recurring fee on monthly basis. The request includes 
+
+ * name - charge name appears on owners invoice
+ * price - the price your application is charging
+ * return_url - Yahoo Commerce Central will redirect the merchant to after they accepted or declined the charge
+
+### Workflow
+
+**App Installation**
+
+ * Merchant clicks install app button in Yahoo Commerce Central app gallery page
+
+ * Commerce Central will send request to third party url to get the charge information.
+
+ * Commerce Central receives the RecurringApplicationCharge response and verify the charge 
+
+ * an RecurringApplicationCharge will be created with pending status. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
+
+ * Proceed by redirecting the merchant to the confirmation_url, merchant will accept or decline the charge. The recurring charge will be in accepted or declined state based on merchant's selection.
+
+ * Commerce Central redirects the merchant to the return_url which is set in the charge request. 
+
+ * Third party app activates the charge id if merchants accepts the charge.
+
+**Upgrade/Downgrade RecurringApplicationCharge**
+
+  Each merchant can only have one recurring charge per application. When a 
+  new RecurringApplicationCharge is activated, the existing recurring charge 
+  will be cancelled and replaced by the new charge.
+
+**Cancel RecurringApplicationCharge**
+
+ * Merchant uninstall the app 
+ 
+ * The RecurringApplicationCharge will be cancelled and status is set to cancelled. The billing cycle is stopped.
+ 
+### RecurringApplicationCharge billing cycle
+
+<table><thead><tr><th>Field</th><th>Description</th><th>Notes</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>Day 0</code></td>
+  <td>Merchant sign up</td>
+  <td>Yahoo Commerce Central billing cycle starts</td>
+</tr>
+<tr>
+  <td><code>Day 30</code></td>
+  <td>Merchant is invoiced</td>
+  <td>App charge appears for the first time</td>
+</tr>
+<tr>
+  <td><code>Day 31</code></td>
+  <td>Recurring charge cycle restarts</td>
+  <td>Recurring charge is added to merchant's next invoice</td>
+</tr>
+<tr>
+  <td><code>Day 60</code></td>
+  <td>Merchant is invoiced</td>
+  <td>App charge appears for the second time</td>
+</tr>
+</tbody></table>
+
+# Available API Interactions
+
+## Add recurring charge
+Request
+
+<pre>POST <APP_DEVELOPER API></pre>
+
+Request data
+
+<pre>
+{
+	"applicationCharge": {
+                "store_url" : "<store_url>",
+                "store_email":"<store_email>",
+		"redirect_url": "<COMMERCECENTRAL_URL_REDIRECT>"
+	}
+}
+</pre>
+Example request
+
+<pre>HTTP/1.1 200 OK
+{
+	"applicationCharge": {
+           "store_url" : "http://clothes.store",
+           "store_email" : "steve@clothes.store",
+           "redirect_url": "https://embed.commercecentral.luminate.com/embed/apps/sample_app/set_tier?ycc_crumb=1234567"
+	}
+}
+</pre>
+Example response
+
+<pre>HTTP/1.1 200 OK
+{
+	"applicationCharge": {
+		"plan_type": "recurring",
+		"plan_price": 9.99,
+		"return_url": "http://your_app.com",
+		"plan_name": "my recurring plan"
+	}
+}
+</pre>
+
+## Confirm recurring charge
+Request
+
+<pre>POST <APP_DEVELOPER API></pre>
+
+Example Request data
+
+<pre>
+{
+  "applicationCharge": {
+    "charge_id": "12345678",
+    "decorated_return_url": "http://your_app.com/?charge_id=12345678",
+    "createdAt":"2016-09-27 18:53:52",
+    "appName":"couponpoppro",
+    "status":"confirmed",
+    "test":"false",
+    "store_public_id":"YS.123abc"
+  }
+}
+</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+{  "version":"1.0",
+   "applicationCharge":
+     {
+       "status": "Ok"
+     }
+}
+</pre>
+
+## Change recurring charge
+
+Request
+
+<pre>PUT {base_url}/charges/change.json</pre>
+
+Request data
+
+<pre>
+{
+	"applicationCharge": {
+		"plan_type": "recurring",
+		"plan_price": 9.99,
+		"return_url": "http://your_app.com",
+		"plan_name": "my recurring plan"
+	}
+}
+</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 OK
+{  "version":"1.0",
+   "applicationCharge":
+     {
+       "createdAt":"2016-09-27 18:53:52",
+       "test":"false",
+       "price":"20.99",
+       "chargeId":"14750024276",
+       "appName":"couponpoppro",
+       "name":"my recurring plan",
+       "returnUrl":"http://abc.xyz",
+       "type":"monthly",
+       "updatedAt":"2016-09-27 18:53:52",
+       "status":"active"
+    }
+}
+</pre>
+
+## Activate recurring charge
+
+Request
+
+<pre>PUT {base_url}/charges/activate.json</pre>
+
+Request data
+
+<pre>
+{
+	"applicationCharge": {
+		"chargeId": "<charge_id>"
+	}
+}
+</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 Created
+{
+  "version":"1.0",
+  "applicationCharge":
+    {
+       "chargeId":"1234567"
+    }
+}
+</pre>
+
+## Cancel recurring charge
+
+Request
+
+<pre>DELETE {base_url}/charges/cancel.json</pre>
+
+Request data
+
+<pre>
+
+<pre>
+{
+	"applicationCharge": {
+		"chargeId": "<charge_id>"
+	}
+}
+</pre>
+</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 Ok
+</pre>
