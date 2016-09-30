@@ -3,8 +3,8 @@ Yahoo Commerce Central has billing APIs to create and activate application charg
 
 We currently support two types of charges:
 
-- **[RecurringApplicationCharge](https://git.corp.yahoo.com/dazzlestorm/rockstar/wiki/API-Documentation:-Billing:-RecurringApplicationCharge)** - to bill your users on a recurring 30-day billing cycle.
-- **[UsageCharge](https://git.corp.yahoo.com/dazzlestorm/rockstar/wiki/API-Documentation:-Billing:-UsageCharge)** – to charge merchants for your product on usage basis. 
+- **[RecurringApplicationCharge](https://github.com/lexity/platform/wiki/API-Documentation:-Billing:-RecurringApplicationCharge)** - to bill your users on a recurring 30-day billing cycle.
+- **[UsageCharge](https://github.com/lexity/platform/wiki/API-Documentation:-Billing:-UsageCharge)** – to charge merchants for your product on usage basis. 
 
 We strongly recommend you to use our Billing API instead of other third-party solutions to bill your users.
 
