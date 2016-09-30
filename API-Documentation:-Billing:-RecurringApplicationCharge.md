@@ -6,9 +6,9 @@
 
 Charge request to charge the merchant a recurring fee on monthly basis. The request includes 
 
- * name - charge name appears on owners invoice
- * price - the price your application is charging
- * return_url - Yahoo Commerce Central will redirect the merchant to after they accepted or declined the charge
+ * plan_name - charge name appears on owners invoice
+ * plan_price - the price your application is charging
+ * redirect_url - Yahoo Commerce Central will redirect the merchant to after they accepted or declined the charge
 
 ### Workflow
 
