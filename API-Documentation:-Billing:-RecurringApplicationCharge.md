@@ -180,7 +180,7 @@ Request data
 <pre>
 {
 	"applicationCharge": {
-		"chargeId": "<charge_id>"
+		"chargeId": "1234567"
 	}
 }
 </pre>
@@ -210,7 +210,7 @@ Request data
 <pre>
 {
 	"applicationCharge": {
-		"chargeId": "<charge_id>"
+		"chargeId": "1234567"
 	}
 }
 </pre>
