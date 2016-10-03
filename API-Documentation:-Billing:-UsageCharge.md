@@ -28,9 +28,9 @@ A fixed one time charge request is to charge a merchant service usage. The reque
 
  * Third party app calls Commerce Central to activate the charge id if merchants accept the charge.
 
-**One time Usage Charge**
- * If the app is installed by merchant and in active state, adhoc usage charge is enable to charge merchant based on their usage. The charge flow is the same as App Installation.
- * If the app is uninstalled by merchant, adhoc usage charge is not allowed to charge merchant.
+**Multiple Usage Charges**
+ * If your app is installed by merchant and in active state, multiple usage charges is supported to charge merchant based on the merchant usage. Third party app just need to call update charge url multiple times.
+ * If the app is uninstalled by merchant, the usage charge is not allowed to charge merchant.
 
 ### UsageCharge billing cycle
  * Commerce Central bills merchant immediately for UsageCharge once the charge is accepted by merchant and activated by third party app. 
@@ -43,7 +43,7 @@ A fixed one time charge request is to charge a merchant service usage. The reque
 
 Request
 
-<pre>PUT {base_url}/charges/change.json</pre>
+<pre>PUT https://developers.commercecentral.luminate.com/admin/v1/charges/change.json</pre>
 
 Request data
 
@@ -53,7 +53,7 @@ Request data
 		"plan_type": "one-time",
 		"plan_price": 9.99,
 		"return_url": "http://your_app.com",
-                "plan_name": "Super Duper plan"
+                "plan_name": "my usage plan"
 	}
 }
 </pre>
@@ -68,8 +68,8 @@ Example response
        "test":"false",
        "price":"20.99",
        "chargeId":"14750024276",
-       "appName":"couponpoppro",
-       "name":"Super duper plan",
+       "appName":"your_app",
+       "name":"my usage charge",
        "returnUrl":"http://abc.xyz",
        "type":"one-time",
        "updatedAt":"2016-09-27 18:53:52","status":"active"
@@ -81,14 +81,14 @@ Example response
 
 Request
 
-<pre>PUT {base_url}/charges/activate.json</pre>
+<pre>PUT https://developers.commercecentral.luminate.com/admin/v1/charges/activate.json</pre>
 
 Request data
 
 <pre>
 {
 	"applicationCharge": {
-		"chargeId": "<charge_id>"
+		"chargeId": "14750024276"
 	}
 }
 </pre>
@@ -100,7 +100,7 @@ Example response
   "version":"1.0",
   "applicationCharge":
     {
-       "chargeId":"<charge_id>"
+       "chargeId":"14750024276"
     }
 }
 </pre>
@@ -109,7 +109,7 @@ Example response
 
 Request
 
-<pre>DELETE {base_url}/charges/cancel.json</pre>
+<pre>DELETE https://developers.commercecentral.luminate.com/admin/v1/charges/cancel.json</pre>
 
 Request data
 
@@ -118,7 +118,7 @@ Request data
 <pre>
 {
 	"applicationCharge": {
-		"chargeId": "<charge_id>"
+		"chargeId": "14750024276"
 	}
 }
 </pre>
