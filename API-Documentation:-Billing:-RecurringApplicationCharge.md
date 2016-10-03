@@ -197,7 +197,7 @@ Example response
 }
 </pre>
 
-## Cancel recurring charge
+## Cancel recurring charge and deactivate app
 
 Request
 
