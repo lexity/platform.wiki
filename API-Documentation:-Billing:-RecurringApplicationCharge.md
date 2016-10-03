@@ -173,7 +173,7 @@ Example response
 
 Request
 
-<pre>PUT {base_url}/charges/activate.json</pre>
+<pre>PUT https://developers.commercecentral.luminate.com/admin/v1/charges/activate.json</pre>
 
 Request data
 
@@ -204,16 +204,12 @@ Request
 <pre>DELETE https://developers.commercecentral.luminate.com/admin/v1/charges/cancel.json</pre>
 
 Request data
-
-<pre>
-
 <pre>
 {
 	"applicationCharge": {
 		"chargeId": "1234567"
 	}
 }
-</pre>
 </pre>
 
 Example response
