@@ -4,31 +4,31 @@
 
 ### Description
 
-A fixed one time charge request to charge merchant for service usage. The request includes
+A fixed one time charge request is to charge a merchant service usage. The request includes
 
- * name - charge name appears on owners invoice
- * price - the price your application is charging
- * return_url - Yahoo Commerce Central will redirect the merchant to after they accepted or declined the charge
+ * plan_name - charge name appears on owners invoice
+ * plan_price - the one time usage price your application charging
+ * redirect_url - the url Yahoo Commerce Central redirecting the merchant to after they accepted or declined the charge
 
 ### Workflow
 
 **App Installation**
 
- * Merchant clicks install app button in Yahoo Commerce Central app gallery page
+ * Merchant clicks install app button in Yahoo Commerce Central app gallery page.
 
  * Commerce Central will send request to third party url to get the charge information.
 
- * Commerce Central receives the UsageCharge response and verify the charge 
+ * Commerce Central receives the UsageCharge response from third party and verify the charge.
 
- * an UsageCharge will be created with pending status. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
+ * An UsageCharge will be created with pending status on Commerce Central side. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
 
  * Proceed by redirecting the merchant to the confirmation_url, merchant will accept or decline the charge. The UsageCharge will be in accepted or declined state based on merchant's selection.
 
- * Commerce Central redirects the merchant to the return_url which is set in the charge request. 
+ * Commerce Central redirects the merchant to the return_url which is set in the UsageCharge request. 
 
- * Third party app activates the charge id if merchants accepts the charge.
+ * Third party app calls Commerce Central to activate the charge id if merchants accept the charge.
 
-**Adhoc Usage Charge**
+**One time Usage Charge**
  * If the app is installed by merchant and in active state, adhoc usage charge is enable to charge merchant based on their usage. The charge flow is the same as App Installation.
  * If the app is uninstalled by merchant, adhoc usage charge is not allowed to charge merchant.
 
