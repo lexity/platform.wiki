@@ -201,7 +201,7 @@ Example response
 
 Request
 
-<pre>DELETE {base_url}/charges/cancel.json</pre>
+<pre>DELETE https://developers.commercecentral.luminate.com/admin/v1/charges/cancel.json</pre>
 
 Request data
 
