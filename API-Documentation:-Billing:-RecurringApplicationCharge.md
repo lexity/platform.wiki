@@ -96,7 +96,7 @@ Example request
 }
 </pre>
 
-Example recurring application charge response
+Example application recurring charge response
 
 <pre>HTTP/1.1 200 OK
 {
