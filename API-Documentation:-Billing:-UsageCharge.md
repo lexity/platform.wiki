@@ -29,7 +29,7 @@ A fixed one time charge request is to charge a merchant service usage. The reque
  * Third party app calls Commerce Central to activate the charge id if merchants accept the charge.
 
 **Multiple Usage Charges**
- * If your app is installed by merchant and in active state, multiple usage charges is supported to charge merchant based on the merchant usage. Third party app just need to call update charge url multiple times.
+ * If your app is installed by merchant and in active state, multiple usage charges is supported to charge merchant based on the merchant usage. Third party app just need to call the update charge url every time for additional charge.
  * If the app is uninstalled by merchant, the usage charge is not allowed to charge merchant.
 
 ### UsageCharge billing cycle
