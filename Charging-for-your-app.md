@@ -12,7 +12,7 @@ We strongly recommend you to use our Billing API instead of other third-party so
 
 When users install your app from Yahoo Commerce Central app gallery page, the charge will be created. Installing app is a multi-step process. Please check [New Customer App Installations](https://github.com/lexity/platform/wiki/API-Documentation#new-customer-app-installations) for detail.  
 
-First, You need to identify a url from your side to create the charge (e.g. upon app installation, individual purchase, etc.).
+To integrate with our charging system, you need to identify a url from your side to create the charge (e.g. upon app installation, individual purchase, etc.).
 
 1. When users install your app,  Yahoo Commerce Central will call your url to receive the charge information in response payload. 
 
