@@ -141,7 +141,7 @@ Request data
 <pre>
 {
 	"applicationCharge": {
-		"store_url": "http://merchant.store.url",
+		"store_url": "http://clothes.store",
 		"plan_type": "recurring",
 		"plan_price": 20.99,
 		"return_url": "http://your_app.com",
