@@ -134,7 +134,7 @@ Example Request data
 
 Request
 
-<pre>PUT {base_url}/charges/change.json</pre>
+<pre>PUT https://developers.commercecentral.luminate.com/admin/v1/charges/change.json</pre>
 
 Request data
 
