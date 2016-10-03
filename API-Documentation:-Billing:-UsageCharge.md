@@ -38,7 +38,7 @@ A fixed one time charge request is to charge a merchant service usage. The reque
 
 # Available API Interactions
 
-## Add recurring charge
+## Add usage charge
 
 Charge request to third party app
 
@@ -67,7 +67,7 @@ Example request
 }
 </pre>
 
-Example recurring application charge response
+Example application usage charge response
 
 <pre>HTTP/1.1 200 OK
 {
@@ -80,7 +80,7 @@ Example recurring application charge response
 }
 </pre>
 
-## Confirm recurring charge
+## Confirm usage charge
 Request
 
 <pre>POST <APP_DEVELOPER API></pre>
@@ -101,7 +101,7 @@ Example Request data
 }
 </pre>
 
-## Usage charge request
+## Multiple Usage charge requests
 
 Request
 
