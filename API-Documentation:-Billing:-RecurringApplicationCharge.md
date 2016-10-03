@@ -69,7 +69,7 @@ RecurringApplicationCharge request is to charge the merchant a recurring fee on 
 # Available API Interactions
 
 ## Add recurring charge
-Request
+Request to third party app for charge
 
 <pre>POST <APP_DEVELOPER API></pre>
 
@@ -80,7 +80,7 @@ Request data
 	"applicationCharge": {
                 "store_url" : "<store_url>",
                 "store_email":"<store_email>",
-		"redirect_url": "<COMMERCECENTRAL_URL_REDIRECT>"
+                "redirect_url": "<COMMERCECENTRAL_URL_REDIRECT>"
 	}
 }
 </pre>
@@ -95,7 +95,8 @@ Example request
 	}
 }
 </pre>
-Example response
+
+Example response for recurring application charge
 
 <pre>HTTP/1.1 200 OK
 {
