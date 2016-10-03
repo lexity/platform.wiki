@@ -14,11 +14,11 @@ RecurringApplicationCharge request is to charge a merchant recurring fee on mont
 
 **App Installation**
 
- * Merchant clicks install app button in Yahoo Commerce Central app gallery page
+ * Merchant clicks install app button in Yahoo Commerce Central app gallery page.
 
  * Commerce Central will send request to third party url to get the charge information.
 
- * Commerce Central receives the RecurringApplicationCharge request from third party and verify the charge 
+ * Commerce Central receives the RecurringApplicationCharge request from third party and verify the charge.
 
  * A recurring charge will be created with pending status on Commerce Central side. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
 
