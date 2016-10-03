@@ -8,7 +8,7 @@ RecurringApplicationCharge request is to charge a merchant recurring fee on mont
 
  * plan_name - charge name appears on owners invoice
  * plan_price - the price your application charging
- * redirect_url - Yahoo Commerce Central will redirect the merchant to after they accepted or declined the charge
+ * redirect_url - the url Yahoo Commerce Central redirecting the merchant to after they accepted or declined the charge
 
 ### Workflow
 
