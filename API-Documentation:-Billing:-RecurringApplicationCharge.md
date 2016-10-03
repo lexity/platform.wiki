@@ -7,7 +7,7 @@
 RecurringApplicationCharge request is to charge a merchant recurring fee on monthly basis. The request includes 
 
  * plan_name - charge name appears on owners invoice
- * plan_price - the price your application is charging
+ * plan_price - the price your application charging
  * redirect_url - Yahoo Commerce Central will redirect the merchant to after they accepted or declined the charge
 
 ### Workflow
