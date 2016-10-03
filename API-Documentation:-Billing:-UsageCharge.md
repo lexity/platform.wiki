@@ -101,6 +101,34 @@ Example Request data
 }
 </pre>
 
+## Activate usage charge
+
+Request
+
+<pre>PUT https://developers.commercecentral.luminate.com/admin/v1/charges/activate.json</pre>
+
+Request data
+
+<pre>
+{
+	"applicationCharge": {
+		"chargeId": "14750024276"
+	}
+}
+</pre>
+
+Example response
+
+<pre>HTTP/1.1 200 Created
+{
+  "version":"1.0",
+  "applicationCharge":
+    {
+       "chargeId":"14750024276"
+    }
+}
+</pre>
+
 ## Multiple Usage charge requests
 
 Request
@@ -139,35 +167,7 @@ Example response
 }
 </pre>
 
-## Activate recurring charge
-
-Request
-
-<pre>PUT https://developers.commercecentral.luminate.com/admin/v1/charges/activate.json</pre>
-
-Request data
-
-<pre>
-{
-	"applicationCharge": {
-		"chargeId": "14750024276"
-	}
-}
-</pre>
-
-Example response
-
-<pre>HTTP/1.1 200 Created
-{
-  "version":"1.0",
-  "applicationCharge":
-    {
-       "chargeId":"14750024276"
-    }
-}
-</pre>
-
-## Cancel recurring charge
+## Remove usage charge and deactivate app
 
 Request
 
