@@ -4,7 +4,7 @@
 
 ### Description
 
-RecurringCharge request is to charge the merchant a recurring fee on monthly basis. The request includes 
+RecurringApplicationCharge request is to charge the merchant a recurring fee on monthly basis. The request includes 
 
  * plan_name - charge name appears on owners invoice
  * plan_price - the price your application is charging
@@ -18,7 +18,7 @@ RecurringCharge request is to charge the merchant a recurring fee on monthly bas
 
  * Commerce Central will send request to third party url to get the charge information.
 
- * Commerce Central receives the RecurringApplicationCharge response and verify the charge 
+ * Commerce Central receives the RecurringApplicationCharge request and verify the charge 
 
  * an RecurringApplicationCharge will be created with pending status. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
 
