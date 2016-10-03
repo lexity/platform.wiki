@@ -67,7 +67,7 @@ Example request
 }
 </pre>
 
-Example application usage charge response
+Example application usage charge response from third party
 
 <pre>HTTP/1.1 200 OK
 {
@@ -90,13 +90,13 @@ Example Request data
 <pre>
 {
   "applicationCharge": {
-    "charge_id": "12345678",
-    "decorated_return_url": "http://your_app.com/?charge_id=12345678",
+    "charge_id": "14750024276",
+    "decorated_return_url": "http://your_app.com/?charge_id=14750024276",
     "createdAt":"2016-09-27 18:53:52",
     "appName":"your_app",
     "status":"confirmed",
     "store_public_id":"YS.123abc",
-    "confirmation_url":"https://developers.commercecentral.luminate.com/admin/v1/confirmation?id=12345678"
+    "confirmation_url":"https://developers.commercecentral.luminate.com/admin/v1/confirmation?id=14750024276"
   }
 }
 </pre>
