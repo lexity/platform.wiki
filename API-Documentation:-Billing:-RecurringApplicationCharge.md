@@ -18,15 +18,15 @@ RecurringApplicationCharge request is to charge the merchant a recurring fee on 
 
  * Commerce Central will send request to third party url to get the charge information.
 
- * Commerce Central receives the RecurringApplicationCharge request and verify the charge 
+ * Commerce Central receives the RecurringApplicationCharge request from third party and verify the charge 
 
- * an RecurringApplicationCharge will be created with pending status. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
+ * A recurring charge will be created with pending status on Commerce Central side. Commerce Central will send charge id to third party app with the confirmation_url where merchants accept or decline the charge. 
 
- * Proceed by redirecting the merchant to the confirmation_url, merchant will accept or decline the charge. The recurring charge will be in accepted or declined state based on merchant's selection.
+ * Proceed by redirecting the merchant to the confirmation_url, merchant will accept or decline the charge. The recurring charge will be in accepted or declined state based on merchant's agreement.
 
- * Commerce Central redirects the merchant to the return_url which is set in the charge request. 
+ * Commerce Central redirects the merchant to the return_url which is set in the RecurringApplicationCharge request. 
 
- * Third party app activates the charge id if merchants accepts the charge.
+ * Third party app calls Commerce Central to activate the charge id if merchants accept the charge.
 
 **Upgrade/Downgrade RecurringApplicationCharge**
 
