@@ -4,7 +4,7 @@
 
 ### Description
 
-Charge request to charge the merchant a recurring fee on monthly basis. The request includes 
+RecurringCharge request is to charge the merchant a recurring fee on monthly basis. The request includes 
 
  * plan_name - charge name appears on owners invoice
  * plan_price - the price your application is charging
