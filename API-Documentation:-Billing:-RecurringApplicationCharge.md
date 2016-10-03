@@ -122,7 +122,7 @@ Example Request data
     "charge_id": "12345678",
     "decorated_return_url": "http://your_app.com/?charge_id=12345678",
     "createdAt":"2016-09-27 18:53:52",
-    "appName":"youapp",
+    "appName":"your_app",
     "status":"confirmed",
     "store_public_id":"YS.123abc",
     "confirmation_url":"https://developers.commercecentral.luminate.com/admin/v1/confirmation?id=12345678"
@@ -141,9 +141,9 @@ Request data
 <pre>
 {
 	"applicationCharge": {
-                "store_url" : "http://merchant.store.com",
+		"store_url": "http://merchant.store.url",
 		"plan_type": "recurring",
-		"plan_price": 9.99,
+		"plan_price": 20.99,
 		"return_url": "http://your_app.com",
 		"plan_name": "my recurring plan"
 	}
@@ -157,12 +157,11 @@ Example response
    "applicationCharge":
      {
        "createdAt":"2016-09-27 18:53:52",
-       "test":"false",
        "price":"20.99",
        "chargeId":"14750024276",
-       "appName":"couponpoppro",
+       "appName":"your_app",
        "name":"my recurring plan",
-       "returnUrl":"http://abc.xyz",
+       "returnUrl":"http://your_app.com/?charge_id=14750024276",
        "type":"monthly",
        "updatedAt":"2016-09-27 18:53:52",
        "status":"active"
