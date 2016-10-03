@@ -69,7 +69,7 @@ RecurringApplicationCharge request is to charge the merchant a recurring fee on 
 # Available API Interactions
 
 ## Add recurring charge
-Request to third party app for charge
+Charge request to third party app
 
 <pre>POST <APP_DEVELOPER API></pre>
 
