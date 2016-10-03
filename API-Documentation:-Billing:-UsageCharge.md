@@ -38,8 +38,70 @@ A fixed one time charge request is to charge a merchant service usage. The reque
 
 # Available API Interactions
 
+## Add recurring charge
 
-## Change recurring charge
+Charge request to third party app
+
+<pre>POST <APP_DEVELOPER API></pre>
+
+Request data
+
+<pre>
+{
+	"applicationCharge": {
+                "store_url" : "<store_url>",
+                "store_email":"<store_email>",
+                "redirect_url": "<COMMERCECENTRAL_URL_REDIRECT>"
+	}
+}
+</pre>
+Example request
+
+<pre>HTTP/1.1 200 OK
+{
+	"applicationCharge": {
+           "store_url" : "http://clothes.store",
+           "store_email" : "steve@clothes.store",
+           "redirect_url": "https://embed.commercecentral.luminate.com/embed/apps/sample_app/set_tier?ycc_crumb=1234567"
+	}
+}
+</pre>
+
+Example recurring application charge response
+
+<pre>HTTP/1.1 200 OK
+{
+	"applicationCharge": {
+		"plan_type": "usage",
+		"plan_price": 9.99,
+		"return_url": "http://your_app.com",
+		"plan_name": "my recurring plan"
+	}
+}
+</pre>
+
+## Confirm recurring charge
+Request
+
+<pre>POST <APP_DEVELOPER API></pre>
+
+Example Request data
+
+<pre>
+{
+  "applicationCharge": {
+    "charge_id": "12345678",
+    "decorated_return_url": "http://your_app.com/?charge_id=12345678",
+    "createdAt":"2016-09-27 18:53:52",
+    "appName":"your_app",
+    "status":"confirmed",
+    "store_public_id":"YS.123abc",
+    "confirmation_url":"https://developers.commercecentral.luminate.com/admin/v1/confirmation?id=12345678"
+  }
+}
+</pre>
+
+## Usage charge request
 
 Request
 
