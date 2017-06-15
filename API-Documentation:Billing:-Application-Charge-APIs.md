@@ -1,6 +1,6 @@
 # Application Charge
 
-[Go back](https://git.corp.yahoo.com/dazzlestorm/rockstar/wiki/Billing:-App-Charges) to read introductory information about the billing API and its usage guidelines.
+[Go back](https://github.com/lexity/platform/wiki/API-Documentation:-Charging-for-your-app) to read introductory information about the billing API and its usage guidelines.
 
 ### Description
 
