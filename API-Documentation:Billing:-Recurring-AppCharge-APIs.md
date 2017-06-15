@@ -1,6 +1,6 @@
 # RecurringApplicationCharge
 
-[Go back](https://github.com/lexity/platform/wiki/Charging-for-your-app) to read introductory information about the billing API and its usage guidelines.
+[Go back](https://github.com/lexity/platform/wiki/API-Documentation:-Charging-for-your-app) to read introductory information about the billing API and its usage guidelines.
 
 ### Description
 
