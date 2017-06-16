@@ -9,8 +9,7 @@ We currently support two types of charges:
 We strongly recommend you to use our Billing API instead of other third-party solutions to bill your users.
 
 ## How it works
-When a user installs your app from Yahoo Commerce Central App Gallery, Yahoo Commerce Central redirects them to _**welcome url**_ of your app and the charge will be created. Please check [New Customer App Installations](https://github.com/lexity/platform/wiki/API-Documentation#new-customer-app-installations) for more details. 
-In order to integrate with our charging system, you need to identify a url from your side to create the charge upon app installation. Your app can then use the Billing API and its associated multi-step flow to create and activate charge for your app.
+In order to integrate with our charging system, you need to identify a url from your side to create the charge upon app installation.  Please check [New Customer App Installations](https://github.com/lexity/platform/wiki/API-Documentation#new-customer-app-installations) for more details. Your app can then use the Billing API and its associated multi-step flow to create and activate charge for your app.
 
 1. In order to integrate with our charging system, you need to identify a _**welcome url**_ at your end to create the charge (e.g. upon app installation, individual purchase, etc.).
 
