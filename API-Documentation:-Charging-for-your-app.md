@@ -12,17 +12,15 @@ We strongly recommend you to use our Billing API instead of other third-party so
 When a user installs your app from Yahoo Commerce Central App Gallery, Yahoo Commerce Central redirects them to _**welcome url**_ of your app and the charge will be created. Please check [New Customer App Installations](https://github.com/lexity/platform/wiki/API-Documentation#new-customer-app-installations) for more details. 
 In order to integrate with our charging system, you need to identify a url from your side to create the charge upon app installation. Your app can then use the Billing API and its associated multi-step flow to create and activate charge for your app.
 
-1. When users install your app, Yahoo Commerce Central will redirect them to the app _**welcome url**_ to receive charge information in the response payload.
+1. In order to integrate with our charging system, you need to identify a _**welcome url**_ at your end to create the charge (e.g. upon app installation, individual purchase, etc.).
 
-2. In order to integrate with our charging system, you need to identify a _**welcome url**_ at your end to create the charge (e.g. upon app installation, individual purchase, etc.).
+2. When users install your app, Yahoo Commerce Central will call your _**welcome url**_  to receive the charge information in response payload.
 
-3. When users install your app, Yahoo Commerce Central will call your _**welcome url**_  to receive the charge information in response payload.
+3. Commerce Central will verify the charge and return a _**confirmation_url**_ that redirects users to accept/decline the charges.
 
-4. Commerce Central will verify the charge and return a _**confirmation_url**_ that redirects users to accept/decline the charges.
+4. When a user accepts/declines the charge they will be sent to a _**return_url**_ that you specified.  
 
-5. When a user accepts/declines the charge they will be sent to a _**return_url**_ that you specified.  
-
-6. If the user accepted your charge, your app needs to _**activate**_ the charge to get paid. The charge will not be activated in our billing system if the activation call did not occur explicitly or failed and you will not get paid.
+5. If the user accepted your charge, your app needs to _**activate**_ the charge to get paid. The charge will not be activated in our billing system if the activation call did not occur explicitly or failed and you will not get paid.
 
 4. To know whether a charge was accepted or denied, you can make a _**getcharge**_ API call by charge-id.
 
