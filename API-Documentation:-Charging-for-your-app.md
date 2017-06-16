@@ -9,20 +9,18 @@ We currently support two types of charges:
 We strongly recommend you to use our Billing API instead of other third-party solutions to bill your users.
 
 ## How it works
-When a user installs your app from Yahoo Commerce Central App Gallery, he is redirected to the welcome_url of your app specified by you during the app on-boarding process ( Please check [New Customer App Installations](https://github.com/lexity/platform/wiki/API-Documentation#new-customer-app-installations) for more details). 
-Your app can then use the Billing API and its associated multi-step flow to create and activate charge for your app.
+When a user installs your app from Yahoo Commerce Central App Gallery, he is redirected to the welcome_url of your app specified by you during the app on-boarding process ( Please check [New Customer App Installations](https://github.com/lexity/platform/wiki/API-Documentation#new-customer-app-installations) for more details). Your app can then use the Billing API and its associated multi-step flow to create and activate charge for your app.
+1. Once at the _**welcome url**_ , you can add a charge using our API.
 
-    1. Once at the _**welcome url**_ , you can add a charge using our API.
+2. On success of the above, a _**confirmation_url**_  is returned which you can then use to redirect the user so that they have the option to accept/decline the charge.
 
-    2. On success of the above, a _**confirmation_url**_  is returned which you can then use to redirect the user so that they have the option to accept/decline the charge.
+3. When a user accepts/declines the charge he will be redirected back to the _**return_url**_ that you specified in the payload while adding the charge.
 
-    3. When a user accepts/declines the charge he will be redirected back to the _**return_url**_ that you specified in the payload while adding the charge.
+4. At this stage, to know whether the charge has been accepted or declined by the user, you have to make a _**get charge**_ API call.
 
-    4. At this stage, to know whether the charge has been accepted or declined by the user, you have to make a _**get charge**_ API call.
+5. If charge was accepted, you can activate the charge by making the _**activate**_ API call. Only when the _**activate**_ charge has gone through successfully will the user actually be charged (post this step you should still to a get charge API call to check the status of the charge, even if the activate charge call had failed).
 
-    5. If charge was accepted, you can activate the charge by making the _**activate**_ API call. Only when the _**activate**_ charge has gone through successfully will the user actually be charged (post this step you should still to a get charge API call to check the status of the charge, even if the activate charge call had failed).
-
-    6. If the charge has been activated, your app must begin the advertised service.
+6. If the charge has been activated, your app must begin the advertised service.
 
 NOTE: 
 You have _**48 hours**_ to activate the confirmed charges following which the un-activated charges get deleted and you will need to go through the entire flow again.
