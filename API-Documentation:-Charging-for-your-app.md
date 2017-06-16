@@ -20,11 +20,10 @@ In order to integrate with our charging system, you need to identify a url from 
 
 4. When a user accepts/declines the charge they will be sent to a _**return_url**_ that you specified.  
 
-5. If the user accepted your charge, your app needs to _**activate**_ the charge to get paid. The charge will not be activated in our billing system if the activation call did not occur explicitly or failed and you will not get paid.
+5. If the user accepted your charge, your app needs to _**activate**_ the charge to get paid, you can activate the charge by making the _**activate**_ API call. This is when the merchant would actually be charged. The charge will not be activated in our billing system if the activation call did not occur explicitly or failed and you will not get paid.
 
 4. To know whether a charge was accepted or denied, you can make a _**getcharge**_ API call by charge-id.
 
-5. If _**getcharge**_  response was confirmed, you can activate the charge by making the _**activate**_ API call. This is when the merchant would actually be charged. 
 
 NOTE: 
 You have _**48 hours**_ to activate the confirmed charges following which the un-activated charges get deleted and you will need to go through the entire flow again.
